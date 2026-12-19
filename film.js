@@ -139,10 +139,41 @@
     };
   }
 
+  /* ---- scene five: contact, number slides as you scroll ---- */
+  function sceneFive(sc) {
+    var h = sc.querySelector('.s5__h');
+    var mid = sc.querySelector('.s5__mid');
+    var btns = [].slice.call(sc.querySelectorAll('.s5__cta .btn'));
+    var micro = sc.querySelector('.s5__micro');
+    var num = sc.querySelector('.s5__num i');
+    var bar = sc.querySelector('.prog i');
+    var rtl = document.documentElement.dir === 'rtl';
+    var sgn = rtl ? -1 : 1;
+    return function (p) {
+      if (h) {
+        var a = out(seg(p, 0.02, 0.30));
+        put(h, 0, (1 - a) * 46, 0, 1, clamp(seg(p, 0.02, 0.20) * 1.3, 0, 1));
+      }
+      if (mid) mid.style.transform = 'translateY(' + (-50 + p * 4).toFixed(2) + '%)';
+      btns.forEach(function (el, i) {
+        var s0 = 0.12 + i * 0.06;
+        var a = out(seg(p, s0, s0 + 0.26));
+        put(el, 0, (1 - a) * 26, 0, 1, clamp(seg(p, s0, s0 + 0.14), 0, 1));
+      });
+      if (micro) micro.style.opacity = seg(p, 0.26, 0.46).toFixed(3);
+      if (num) {
+        var t = (p - 0.34) / 0.66;
+        num.style.transform = 'translate3d(' + ((0.5 - t) * 34 * sgn).toFixed(1) + '%,0,0)';
+        num.parentNode.style.opacity = seg(p, 0.30, 0.52).toFixed(3);
+      }
+      if (bar) bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    };
+  }
+
   var updaters = [];
   scenes.forEach(function (sc) {
     var kind = sc.getAttribute('data-scene');
-    var fn = kind === 'two' ? sceneTwo : (kind === 'three' ? sceneThree : (kind === 'four' ? sceneFour : sceneOne));
+    var fn = kind === 'two' ? sceneTwo : (kind === 'three' ? sceneThree : (kind === 'four' ? sceneFour : (kind === 'five' ? sceneFive : sceneOne)));
     updaters.push({ sc: sc, fn: fn(sc) });
   });
 
