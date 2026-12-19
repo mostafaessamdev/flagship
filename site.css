@@ -234,7 +234,7 @@ html[lang="ar"] .lang span[data-l="ar"]{opacity:1}
 
 .contact{
   position:relative;overflow:hidden;
-  background:radial-gradient(130% 95% at 50% -10%,#4A0D12 0%,#1C0709 48%,#080506 100%);
+  background:radial-gradient(130% 95% at 50% -10%,rgba(46,107,255,.24) 0%,rgba(46,107,255,.07) 46%,rgba(6,7,10,0) 100%);
   padding-bottom:0;
 }
 .contact__h{color:var(--cyan);font-size:clamp(34px,8.4vw,118px);max-width:16ch;margin-bottom:clamp(28px,4.5vh,48px)}
