@@ -249,6 +249,12 @@
     return { x: view.w * 0.845, y: view.h * 0.09, s: view.h * 0.37 };
   }
 
+  /* the page mirrors in Arabic, so the metal mirrors with it */
+  var mirrored = document.documentElement.dir === 'rtl';
+  document.addEventListener('langchange', function () {
+    mirrored = document.documentElement.dir === 'rtl';
+  });
+
   /* ---------- sections ---------- */
   var secs = {};
   ['hero', 'studio', 'work', 'contact'].forEach(function (id) {
@@ -299,6 +305,7 @@
 
     var a = heroPose(), b = studioPose();
     var px = lerp(a.x, b.x, k);
+    if (mirrored) px = view.w - px;
     var py = lerp(a.y, b.y, k);
     var size = px2s(lerp(a.s, b.s, k));
 

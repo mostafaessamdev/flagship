@@ -35,7 +35,7 @@ a{color:inherit}
 
 /* ---------- fixed layers ---------- */
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
-.poster{position:fixed;inset:0;z-index:1;pointer-events:none;background:#E9E6E0 url("./poster.jpg") right center/contain no-repeat;display:none}
+.poster{position:fixed;inset:0;z-index:1;pointer-events:none;background:#E9E6E0 url("../img/poster.jpg") right center/contain no-repeat;display:none}
 body.no3d .poster{display:block}
 @media (max-width:859px){.poster{background-size:62% auto;background-position:center 83%}}
 body.no3d #gl{display:none}
@@ -57,6 +57,8 @@ body.no3d #gl{display:none}
   transition:color .45s var(--ease),background .45s var(--ease),padding .45s var(--ease);
 }
 .hdr[data-theme="dark"]{color:#EDEAE4}
+.hdr[data-theme="dark"] .lang{background:rgba(10,10,12,.82);border-color:rgba(237,234,228,.34);opacity:1;-webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%)}
+.hdr[data-theme="dark"] .lang:hover{background:rgba(10,10,12,.92)}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
 .brand__mark{width:19px;height:19px;flex:none}
 .brand__txt{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
