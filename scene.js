@@ -245,7 +245,7 @@
     return { x: view.w * 0.685, y: view.h * 0.50, s: view.h * 0.47 };
   }
   function studioPose() {
-    if (view.mobile) return { x: view.w * 0.83, y: view.h * 0.145, s: view.w * 0.36 };
+    if (view.mobile) return { x: view.w * 0.84, y: view.h * 0.155, s: view.w * 0.31 };
     return { x: view.w * 0.845, y: view.h * 0.09, s: view.h * 0.37 };
   }
 
