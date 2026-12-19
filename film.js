@@ -101,10 +101,27 @@
     };
   }
 
+
+  /* ---- scene three: horizontal rail, scroll drives travel ---- */
+  function sceneThree(sc) {
+    var rail = sc.querySelector('.rail__in');
+    var stage = sc.querySelector('.stage');
+    var bar = sc.querySelector('.prog i');
+    return function (p) {
+      if (!rail || !stage) return;
+      var max = rail.scrollWidth - stage.clientWidth + 24;
+      if (max < 0) max = 0;
+      var rtl = document.documentElement.dir === 'rtl';
+      var x = p * max * (rtl ? 1 : -1);
+      rail.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+      if (bar) bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    };
+  }
+
   var updaters = [];
   scenes.forEach(function (sc) {
     var kind = sc.getAttribute('data-scene');
-    var fn = kind === 'two' ? sceneTwo : sceneOne;
+    var fn = kind === 'two' ? sceneTwo : (kind === 'three' ? sceneThree : sceneOne);
     updaters.push({ sc: sc, fn: fn(sc) });
   });
 
