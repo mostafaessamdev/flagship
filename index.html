@@ -13,17 +13,10 @@
 <link rel="preload" href="./Archivo-79dc5e1034.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./fonts.css">
 <link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./film.css">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-<div class="screens" aria-hidden="true">
-  <figure class="panel"><picture><source media="(max-width:859px)" srcset="./shot-waraqa-m.jpg"><img src="./shot-waraqa-d.jpg" alt="" width="1100" height="688" decoding="async"></picture></figure>
-  <figure class="panel"><picture><source media="(max-width:859px)" srcset="./shot-keystone-m.jpg"><img src="./shot-keystone-d.jpg" alt="" width="1100" height="688" decoding="async"></picture></figure>
-  <figure class="panel"><picture><source media="(max-width:859px)" srcset="./shot-modlenta-m.jpg"><img src="./shot-modlenta-d.jpg" alt="" width="1100" height="688" decoding="async"></picture></figure>
-  <figure class="panel panel--extra"><img src="./shot-mawaid-d.jpg" alt="" width="1100" height="688" decoding="async" loading="lazy"></figure>
-  <figure class="panel panel--extra"><img src="./shot-khayt-d.jpg" alt="" width="1100" height="688" decoding="async" loading="lazy"></figure>
-</div>
-
 <header class="hdr" id="hdr">
   <a class="brand" href="#top" aria-label="MODLENTA, top of page">
     <svg class="brand__mark" viewBox="0 0 34 34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 27 9 9l8 9L26 5l5 22-6-1-2-10-6 8-7-8-2 10z"/></svg>
@@ -41,71 +34,51 @@
 
 <main id="top">
 
-  <section class="hero" id="hero">
-    <div class="hero__grid">
-      <div class="hero__lead">
-        <p class="eyebrow mono rv" data-en="MODLENTA / SOFTWARE STUDIO, ALEXANDRIA" data-ar="مودلينتا / استوديو برمجيات، الإسكندرية">MODLENTA / SOFTWARE STUDIO, ALEXANDRIA</p>
-        <h1 class="display rv" data-en="WE BUILD SOFTWARE YOU CAN FEEL." data-ar="بنبني سوفتوير تقدر تلمسه." style="--d:.08s">WE BUILD SOFTWARE YOU CAN FEEL.</h1>
-        <div class="hero__cta rv" style="--d:.16s">
-          <a class="btn btn--solid" href="#work"><span data-en="SEE THE WORK" data-ar="شوف الشغل">SEE THE WORK</span><b class="dot" aria-hidden="true">↗</b></a>
-          <a class="btn btn--ghost" href="https://wa.me/48729756471" target="_blank" rel="noopener"><span data-en="START A PROJECT" data-ar="ابدأ مشروع">START A PROJECT</span><b class="dot dot--ink" aria-hidden="true">↗</b></a>
+  <div class="film">
+    <section class="scene" id="hero" data-scene="one" style="--len:280">
+      <div class="stage">
+        <div class="stage__bg" aria-hidden="true"></div>
+        <span class="bgword" aria-hidden="true">MODLENTA</span>
+        <div class="s1__type">
+          <p class="eyebrow mono s1__eyebrow" data-en="MODLENTA / SOFTWARE STUDIO, ALEXANDRIA" data-ar="مودلينتا / استوديو برمجيات، الإسكندرية">MODLENTA / SOFTWARE STUDIO, ALEXANDRIA</p>
+          <h1 class="s1__h">
+            <span class="ln"><span class="ln__in" data-en="WE BUILD" data-ar="بنبني">WE BUILD</span></span>
+            <span class="ln"><span class="ln__in" data-en="SOFTWARE" data-ar="سوفتوير">SOFTWARE</span></span>
+            <span class="ln"><span class="ln__in" data-en="YOU CAN FEEL." data-ar="تقدر تلمسه.">YOU CAN FEEL.</span></span>
+          </h1>
         </div>
+        <figure class="ph ph--a">
+          <div class="ph__frame"><video muted playsinline loop preload="none" poster="./film-waraqa.jpg" data-src="./film-waraqa.mp4" aria-label="Waraqa, the live exam generator, scrolling"></video></div>
+          <figcaption class="ph__cap mono">WARAQA / LIVE</figcaption>
+        </figure>
+        <div class="s1__cta">
+          <a class="btn btn--hot" href="#work"><span data-en="SEE THE WORK" data-ar="شوف الشغل">SEE THE WORK</span><b class="dot" aria-hidden="true">&#8599;</b></a>
+          <a class="btn btn--ghost" href="https://wa.me/48729756471" target="_blank" rel="noopener" style="border-color:rgba(237,234,228,.42);color:#EDEAE4"><span data-en="START A PROJECT" data-ar="ابدأ مشروع">START A PROJECT</span><b class="dot" aria-hidden="true" style="background:#EDEAE4;color:#0B0B0C">&#8599;</b></a>
+        </div>
+        <div class="tick" aria-hidden="true"><div class="tick__in mono"><span>MODLENTA / SOFTWARE STUDIO</span><b>&middot;</b><span>17 BUILDS LIVE</span><b>&middot;</b><span>ARABIC + ENGLISH</span><b>&middot;</b><span>ALEXANDRIA, EG</span><b>&middot;</b><span>HAND-BUILT, NO TEMPLATES</span><b>&middot;</b><span>MODLENTA / SOFTWARE STUDIO</span><b>&middot;</b><span>17 BUILDS LIVE</span><b>&middot;</b><span>ARABIC + ENGLISH</span><b>&middot;</b><span>ALEXANDRIA, EG</span><b>&middot;</b><span>HAND-BUILT, NO TEMPLATES</span><b>&middot;</b></div></div>
+        <div class="prog" aria-hidden="true"><i></i></div>
       </div>
-      <div class="hero__side rv" style="--d:.24s">
-        <p class="badge mono"><i aria-hidden="true"></i><span data-en="100% HAND-BUILT" data-ar="مبني بإيدي ١٠٠٪">100% HAND-BUILT</span></p>
-        <p class="micro" data-en="MODLENTA is a software studio in Alexandria. We design, build and ship web apps, internal tools and the systems behind them, for businesses that do not want to look like templates." data-ar="مودلينتا استوديو برمجيات في الإسكندرية. بنصمم ونبني وننزّل تطبيقات ويب وأدوات داخلية والأنظمة اللي وراها، لشركات مش عايزة تشبه القوالب.">MODLENTA is a software studio in Alexandria. We design, build and ship web apps, internal tools and the systems behind them, for businesses that do not want to look like templates.</p>
-      </div>
-    </div>
-    <div class="wordmark" aria-hidden="true" data-en="MODLENTA" data-ar="مودلينتا">MODLENTA</div>
-  </section>
+    </section>
 
-  <div class="strip" aria-hidden="true">
-    <div class="strip__in mono">
-      <span data-en="MODLENTA / SOFTWARE STUDIO" data-ar="مودلينتا / استوديو برمجيات">MODLENTA / SOFTWARE STUDIO</span><b>·</b>
-      <span data-en="17 BUILDS LIVE" data-ar="١٧ شغلانة لايف">17 BUILDS LIVE</span><b>·</b>
-      <span data-en="ARABIC + ENGLISH" data-ar="عربي + إنجليزي">ARABIC + ENGLISH</span><b>·</b>
-      <span data-en="ALEXANDRIA, EG" data-ar="الإسكندرية، مصر">ALEXANDRIA, EG</span>
-    </div>
+    <section class="scene" id="studio" data-scene="two" style="--len:280">
+      <div class="stage">
+        <div class="stage__bg" aria-hidden="true"></div>
+        <p class="s2__stat" aria-hidden="true">17<small>BUILDS LIVE</small></p>
+        <h2 class="s2__h"><span data-en="SMALL STUDIO." data-ar="استوديو صغير.">SMALL STUDIO.</span><span data-en="REAL SOFTWARE." data-ar="سوفتوير حقيقي.">REAL SOFTWARE.</span></h2>
+        <figure class="ph ph--a">
+          <div class="ph__frame"><video muted playsinline loop preload="none" poster="./film-keystone.jpg" data-src="./film-keystone.mp4" aria-label="Keystone, the live 3D keyboard configurator, scrolling"></video></div>
+          <figcaption class="ph__cap mono">KEYSTONE / LIVE</figcaption>
+        </figure>
+        <figure class="ph ph--b">
+          <div class="ph__frame"><video muted playsinline loop preload="none" poster="./film-mawaid.jpg" data-src="./film-mawaid.mp4" aria-label="Mawaid, the live clinic day book, scrolling"></video></div>
+          <figcaption class="ph__cap mono">MAWAID / LIVE</figcaption>
+        </figure>
+        <p class="s2__lead" data-en="MODLENTA is a software studio in Alexandria. We design, build and ship the software a business actually runs on: web apps, internal tools, shops and the systems behind them. The people who plan it are the people who write it." data-ar="مودلينتا استوديو برمجيات في الإسكندرية. بنصمم ونبني وننزّل السوفتوير اللي البيزنس بيشتغل بيه فعلاً: تطبيقات ويب، أدوات داخلية، متاجر، والأنظمة اللي وراها. اللي بيخطّط هو اللي بيكتب.">MODLENTA is a software studio in Alexandria. We design, build and ship the software a business actually runs on: web apps, internal tools, shops and the systems behind them. The people who plan it are the people who write it.</p>
+        <div class="tick" aria-hidden="true"><div class="tick__in mono"><span>SOFTWARE</span><b>&middot;</b><span>AI &amp; AUTOMATION</span><b>&middot;</b><span>WEB</span><b>&middot;</b><span>PRODUCT DESIGN</span><b>&middot;</b><span>DIGITALISATION</span><b>&middot;</b><span>SOFTWARE</span><b>&middot;</b><span>AI &amp; AUTOMATION</span><b>&middot;</b><span>WEB</span><b>&middot;</b><span>PRODUCT DESIGN</span><b>&middot;</b><span>DIGITALISATION</span><b>&middot;</b></div></div>
+        <div class="prog" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
   </div>
-
-  <section class="sect studio" id="studio">
-    <div class="sect__in">
-      <p class="label mono rv" data-en="01 / STUDIO" data-ar="٠١ / الاستوديو">01 / STUDIO</p>
-      <h2 class="display slice rv" data-text="SMALL STUDIO. REAL SOFTWARE." data-en="SMALL STUDIO. REAL SOFTWARE." data-ar="استوديو صغير. سوفتوير حقيقي.">SMALL STUDIO. REAL SOFTWARE.</h2>
-      <div class="studio__body">
-        <p class="lead rv" data-en="MODLENTA is a software studio in Alexandria. We design, build and ship the software a business actually runs on: web apps, internal tools, shops and the systems behind them. No account managers, no handoff to another team - the people who plan it are the people who write it." data-ar="مودلينتا استوديو برمجيات في الإسكندرية. بنصمم ونبني وننزّل السوفتوير اللي البيزنس بيشتغل بيه فعلاً: تطبيقات ويب، أدوات داخلية، متاجر، والأنظمة اللي وراها. من غير وسطاء ومن غير تسليم لفريق تاني - اللي بيخطّط هو اللي بيكتب.">MODLENTA is a software studio in Alexandria. We design, build and ship the software a business actually runs on: web apps, internal tools, shops and the systems behind them. No account managers, no handoff to another team - the people who plan it are the people who write it.</p>
-        <p class="rv" data-en="Seventeen builds are live right now: an exam generator, a clinic day book, a shop ledger, queue systems, an accessibility app, a browser game. If it is on the internet, it works, and you can open it and try it." data-ar="١٧ شغلانة شغالة لايف دلوقتي: مولّد امتحانات، دفتر يوم عيادة، دفتر حسابات محل، أنظمة طوابير، تطبيق للمكفوفين، ولعبة في المتصفح. اللي على النت شغال فعلاً، تقدر تفتحه وتجربه.">Seventeen builds are live right now: an exam generator, a clinic day book, a shop ledger, queue systems, an accessibility app, a browser game. Everything on this site is on the internet and working, so you can open any of it and try it.</p>
-      </div>
-
-      <ul class="svc">
-        <li class="rv">
-          <span class="svc__n mono">01</span>
-          <span class="svc__t" data-en="SOFTWARE" data-ar="برمجيات">SOFTWARE</span>
-          <span class="svc__d" data-en="Custom software, web apps and platforms built around how a business actually works." data-ar="سوفتوير مخصص وتطبيقات ويب ومنصات مبنية على طريقة شغل البيزنس الحقيقية.">Custom software, web apps and platforms built around how a business actually works.</span>
-        </li>
-        <li class="rv">
-          <span class="svc__n mono">02</span>
-          <span class="svc__t" data-en="AI &amp; AUTOMATION" data-ar="ذكاء اصطناعي وأتمتة">AI &amp; AUTOMATION</span>
-          <span class="svc__d" data-en="Assistants, chatbots and automation that take the repetitive work off the desk." data-ar="مساعدين وشات بوتس وأتمتة بتشيل الشغل المتكرر من على المكتب.">Assistants, chatbots and automation that take the repetitive work off the desk.</span>
-        </li>
-        <li class="rv">
-          <span class="svc__n mono">03</span>
-          <span class="svc__t" data-en="WEB" data-ar="ويب">WEB</span>
-          <span class="svc__d" data-en="Fast, accessible sites, landing pages, shops and custom 3D experiences." data-ar="مواقع سريعة ومتاحة، لاندنج بيدجز، متاجر، وتجارب ثلاثية الأبعاد.">Fast, accessible sites, landing pages, shops and custom 3D experiences.</span>
-        </li>
-        <li class="rv">
-          <span class="svc__n mono">04</span>
-          <span class="svc__t" data-en="PRODUCT DESIGN" data-ar="تصميم منتجات">PRODUCT DESIGN</span>
-          <span class="svc__d" data-en="UI, UX, prototypes and design systems that make a product easy to use." data-ar="واجهات وتجربة مستخدم وبروتوتايبس وأنظمة تصميم تخلي المنتج سهل.">UI, UX, prototypes and design systems that make a product easy to use.</span>
-        </li>
-        <li class="rv">
-          <span class="svc__n mono">05</span>
-          <span class="svc__t" data-en="DIGITALISATION" data-ar="تحويل رقمي">DIGITALISATION</span>
-          <span class="svc__d" data-en="Connect the systems that do not talk to each other, and drop the paperwork." data-ar="ربط الأنظمة المفصولة عن بعضها، وشيل الورق من النص.">Connect the systems that do not talk to each other, and drop the paperwork.</span>
-        </li>
-      </ul>
-    </div>
-  </section>
 
   <section class="sect work" id="work">
     <div class="sect__in">
@@ -193,7 +166,7 @@
 
 </main>
 
-<script src="./screens.js" defer></script>
+<script src="./film.js" defer></script>
 <script src="./site.js" defer></script>
 </body>
 </html>
