@@ -38,7 +38,7 @@
   function buildMarks() {
     marks = [];
     var hero = document.getElementById('hero');
-    if (hero) marks.push({ el: hero, dark: false });
+    if (hero) marks.push({ el: hero, dark: true });
     darkOn.forEach(function (id) {
       var el = document.getElementById(id);
       if (el) marks.push({ el: el, dark: true });
