@@ -1,4 +1,4 @@
-/* Scene: chrome, red plastic and weight. One renderer, four props, scroll-driven. */
+/* Scene: one liquid-metal object. Molten chrome, driven by scroll. */
 (function () {
   'use strict';
 
@@ -8,6 +8,15 @@
   var THREE = window.THREE;
   var isMobile = window.matchMedia('(max-width: 859px)').matches;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function hasWebGL() {
+    try {
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext &&
+        (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch (e) { return false; }
+  }
+  if (!hasWebGL()) { document.body.classList.add('no3d'); return; }
 
   var renderer;
   try {
@@ -24,42 +33,70 @@
   renderer.setClearAlpha(0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 1.16;
 
   var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 120);
+  var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
   camera.position.set(0, 0, 7);
   camera.lookAt(0, 0, 0);
 
-  /* ---------- environment: studio softboxes painted into an equirect ---------- */
+  /* ---------- environment: a red and black studio, painted into an equirect ---------- */
   (function () {
     var c = document.createElement('canvas');
     c.width = 1024; c.height = 512;
     var x = c.getContext('2d');
     var g = x.createLinearGradient(0, 0, 0, 512);
-    g.addColorStop(0, '#141416');
-    g.addColorStop(0.42, '#3c3c42');
-    g.addColorStop(0.5, '#9a9aa0');
-    g.addColorStop(0.58, '#2a2a2e');
-    g.addColorStop(1, '#060608');
+    g.addColorStop(0, '#8e8e97');
+    g.addColorStop(0.34, '#c9c9d1');
+    g.addColorStop(0.46, '#f3f3f6');
+    g.addColorStop(0.50, '#ffffff');
+    g.addColorStop(0.525, '#2a1013');
+    g.addColorStop(0.64, '#120607');
+    g.addColorStop(1, '#060607');
     x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
-    var boxes = [
-      [90, 70, 300, 80, '#ffffff', 0.95],
-      [610, 55, 330, 70, '#ffe2e2', 0.85],
-      [400, 300, 260, 60, '#cdf3ff', 0.7],
-      [830, 330, 210, 50, '#ffffff', 0.6],
-      [200, 380, 180, 44, '#ff6a70', 0.5]
-    ];
-    boxes.forEach(function (b) {
-      var cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2;
-      var rg = x.createRadialGradient(cx, cy, 4, cx, cy, Math.max(b[2], b[3]) / 1.6);
-      rg.addColorStop(0, b[4]);
+
+    function blob(cx, cy, rx, ry, color, alpha) {
+      var rg = x.createRadialGradient(cx, cy, 2, cx, cy, rx);
+      rg.addColorStop(0, color);
+      rg.addColorStop(0.55, color);
       rg.addColorStop(1, 'rgba(0,0,0,0)');
-      x.globalAlpha = b[5];
+      x.save();
+      x.translate(cx, cy);
+      x.scale(1, ry / rx);
+      x.globalAlpha = alpha;
       x.fillStyle = rg;
-      x.fillRect(b[0], b[1], b[2], b[3]);
+      x.beginPath();
+      x.arc(0, 0, rx, 0, Math.PI * 2);
+      x.fill();
+      x.restore();
       x.globalAlpha = 1;
-    });
+    }
+
+    function strip(cx, w, top, h, color, alpha, blur) {
+      x.save();
+      try { x.filter = 'blur(' + (blur || 7) + 'px)'; } catch (e) {}
+      x.globalAlpha = alpha;
+      x.fillStyle = color;
+      x.fillRect(cx - w / 2, top, w, h);
+      x.restore();
+      x.globalAlpha = 1;
+    }
+
+    strip(150, 76, 0, 512, '#0a0a0c', 0.92);
+    strip(520, 96, 0, 512, '#0a0a0c', 0.8);
+    strip(858, 64, 0, 512, '#0a0a0c', 0.88);
+
+    strip(300, 46, 0, 300, '#ffffff', 1.0, 5);
+    strip(690, 30, 0, 250, '#ffffff', 0.95, 5);
+    strip(64, 34, 30, 230, '#ffffff', 0.85, 5);
+    strip(940, 40, 10, 280, '#f2f2f6', 0.9, 6);
+
+    blob(520, 432, 720, 150, '#c8161f', 0.8);
+    blob(950, 402, 250, 92, '#ff2f3d', 0.6);
+    blob(70, 386, 190, 84, '#8d0f18', 0.85);
+    blob(565, 120, 22, 22, '#ffffff', 1.0);
+    blob(178, 190, 12, 12, '#ffffff', 1.0);
+
     var tex = new THREE.CanvasTexture(c);
     tex.mapping = THREE.EquirectangularReflectionMapping;
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -68,267 +105,124 @@
       pmrem.compileEquirectangularShader();
       scene.environment = pmrem.fromEquirectangular(tex).texture;
       pmrem.dispose();
-    } catch (e) { /* reflections are a bonus, the lights still carry it */ }
+    } catch (e) { /* lights still carry it if reflections fail */ }
     tex.dispose();
   })();
 
   /* ---------- lights ---------- */
-  var key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(4, 6, 7); scene.add(key);
-  var rim = new THREE.DirectionalLight(0xff2f3d, 2.2); rim.position.set(-7, -1, 4); scene.add(rim);
-  var cool = new THREE.DirectionalLight(0x7fe6ff, 1.5); cool.position.set(3, -6, -5); scene.add(cool);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x141416, 0.55));
+  var key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 5, 7); scene.add(key);
+  var rim = new THREE.DirectionalLight(0xff2f3d, 2.6); rim.position.set(-6, 0, 3); scene.add(rim);
+  var cool = new THREE.DirectionalLight(0x9fe8f2, 1.1); cool.position.set(2, -5, -4); scene.add(cool);
 
-  /* ---------- materials (cloned per prop so each can fade) ---------- */
-  function mats() {
-    return {
-      chrome: new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.13, envMapIntensity: 1.45 }),
-      red: new THREE.MeshStandardMaterial({ color: 0xB8121F, metalness: 0.45, roughness: 0.3, envMapIntensity: 0.95 }),
-      white: new THREE.MeshStandardMaterial({ color: 0xEDEAE3, metalness: 0.3, roughness: 0.42, envMapIntensity: 0.85 }),
-      black: new THREE.MeshStandardMaterial({ color: 0x08080a, metalness: 0.92, roughness: 0.26, envMapIntensity: 1.2 })
-    };
-  }
+  /* ---------- the metal ---------- */
+  var uniforms = {
+    uTime: { value: 0 },
+    uMorph: { value: 0.12 }
+  };
 
-  var UP = new THREE.Vector3(0, 1, 0);
-  var ZAX = new THREE.Vector3(0, 0, 1);
-  var ONE = new THREE.Vector3(1, 1, 1);
+  var NOISE = [
+    'uniform float uTime;',
+    'uniform float uMorph;',
+    'vec3 mod289(vec3 x){ return x - floor(x * (1.0 / 289.0)) * 289.0; }',
+    'vec4 mod289(vec4 x){ return x - floor(x * (1.0 / 289.0)) * 289.0; }',
+    'vec4 permute(vec4 x){ return mod289(((x * 34.0) + 1.0) * x); }',
+    'vec4 taylorInvSqrt(vec4 r){ return 1.79284291400159 - 0.85373472095314 * r; }',
+    'float snoise(vec3 v){',
+    '  const vec2 C = vec2(1.0/6.0, 1.0/3.0);',
+    '  const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);',
+    '  vec3 i = floor(v + dot(v, C.yyy));',
+    '  vec3 x0 = v - i + dot(i, C.xxx);',
+    '  vec3 g = step(x0.yzx, x0.xyz);',
+    '  vec3 l = 1.0 - g;',
+    '  vec3 i1 = min(g.xyz, l.zxy);',
+    '  vec3 i2 = max(g.xyz, l.zxy);',
+    '  vec3 x1 = x0 - i1 + C.xxx;',
+    '  vec3 x2 = x0 - i2 + C.yyy;',
+    '  vec3 x3 = x0 - D.yyy;',
+    '  i = mod289(i);',
+    '  vec4 p = permute(permute(permute(',
+    '            i.z + vec4(0.0, i1.z, i2.z, 1.0))',
+    '          + i.y + vec4(0.0, i1.y, i2.y, 1.0))',
+    '          + i.x + vec4(0.0, i1.x, i2.x, 1.0));',
+    '  float n_ = 0.142857142857;',
+    '  vec3 ns = n_ * D.wyz - D.xzx;',
+    '  vec4 j = p - 49.0 * floor(p * ns.z * ns.z);',
+    '  vec4 x_ = floor(j * ns.z);',
+    '  vec4 y_ = floor(j - 7.0 * x_);',
+    '  vec4 x = x_ * ns.x + ns.yyyy;',
+    '  vec4 y = y_ * ns.x + ns.yyyy;',
+    '  vec4 h = 1.0 - abs(x) - abs(y);',
+    '  vec4 b0 = vec4(x.xy, y.xy);',
+    '  vec4 b1 = vec4(x.zw, y.zw);',
+    '  vec4 s0 = floor(b0) * 2.0 + 1.0;',
+    '  vec4 s1 = floor(b1) * 2.0 + 1.0;',
+    '  vec4 sh = -step(h, vec4(0.0));',
+    '  vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;',
+    '  vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;',
+    '  vec3 p0 = vec3(a0.xy, h.x);',
+    '  vec3 p1 = vec3(a0.zw, h.y);',
+    '  vec3 p2 = vec3(a1.xy, h.z);',
+    '  vec3 p3 = vec3(a1.zw, h.w);',
+    '  vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));',
+    '  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;',
+    '  vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);',
+    '  m = m * m;',
+    '  return 42.0 * dot(m * m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));',
+    '}',
+    'float metalDisp(vec3 p){',
+    '  float t = uTime * 0.26;',
+    '  float n1 = snoise(p * 1.05 + vec3(0.0, t, t * 0.4));',
+    '  float n2 = snoise(p * 2.3 - vec3(t * 0.7, t * 0.45, 0.0));',
+    '  float n3 = snoise(p * 4.4 + vec3(t * 0.3, 0.0, -t * 0.5));',
+    '  float amp = 0.06 + uMorph * 0.21;',
+    '  return amp * (n1 + n2 * 0.42 + n3 * 0.12);',
+    '}'
+  ].join('\n');
 
-  function chain(curve, count, radius, tube, mat) {
-    var geo = new THREE.TorusGeometry(radius, tube, 6, 18);
-    var mesh = new THREE.InstancedMesh(geo, mat, count);
-    var m = new THREE.Matrix4(), q = new THREE.Quaternion();
-    var pos = new THREE.Vector3(), tan = new THREE.Vector3();
-    var a = new THREE.Vector3(), b = new THREE.Vector3(), ref = new THREE.Vector3();
-    var zAxis = new THREE.Vector3();
-    var len = curve.getLength() || 1;
-    var step = radius * 1.45;
-    for (var i = 0; i < count; i++) {
-      var u = Math.min((i * step) / len, 0.9999);
-      curve.getPointAt(u, pos);
-      curve.getTangentAt(u, tan).normalize();
-      ref.copy(UP);
-      if (Math.abs(tan.dot(ref)) > 0.88) ref.set(1, 0, 0);
-      a.copy(tan).cross(ref).normalize();
-      b.copy(tan).cross(a).normalize();
-      zAxis.copy(i % 2 ? a : b);
-      q.setFromUnitVectors(ZAX, zAxis);
-      m.compose(pos, q, ONE);
-      mesh.setMatrixAt(i, m);
-    }
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.frustumCulled = false;
-    return mesh;
-  }
+  var material = new THREE.MeshStandardMaterial({
+    color: 0xf2f0ee,
+    metalness: 1.0,
+    roughness: 0.035,
+    envMapIntensity: 2.0
+  });
 
-  /* ---------- hero: cube sphere with a spiked core ---------- */
-  var heroGroup = new THREE.Group();
-  var heroMats = mats();
-  (function () {
-    var core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 0), heroMats.black);
-    heroGroup.add(core);
+  material.onBeforeCompile = function (shader) {
+    shader.uniforms.uTime = uniforms.uTime;
+    shader.uniforms.uMorph = uniforms.uMorph;
+    shader.vertexShader = NOISE + '\n' + shader.vertexShader;
 
-    var spikeGeo = new THREE.ConeGeometry(0.125, 2.0, 4, 1);
-    var spikes = new THREE.InstancedMesh(spikeGeo, heroMats.chrome, 16);
-    var m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), dir = new THREE.Vector3();
-    var rnd = mulberry(7);
-    for (var i = 0; i < 16; i++) {
-      dir.set(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1).normalize();
-      q.setFromUnitVectors(UP, dir);
-      p.copy(dir).multiplyScalar(1.05);
-      m.compose(p, q, ONE);
-      spikes.setMatrixAt(i, m);
-    }
-    spikes.instanceMatrix.needsUpdate = true;
-    heroGroup.add(spikes);
+    shader.vertexShader = shader.vertexShader.replace('#include <beginnormal_vertex>', [
+      'vec3 objectNormal = vec3( normal );',
+      '{',
+      '  vec3 p = position;',
+      '  vec3 nn = normalize( normal );',
+      '  vec3 up = abs(nn.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);',
+      '  vec3 t1 = normalize(cross(up, nn));',
+      '  vec3 t2 = cross(nn, t1);',
+      '  float eps = 0.08;',
+      '  vec3 q0 = p + nn * metalDisp(p);',
+      '  vec3 q1 = p + t1 * eps + nn * metalDisp(p + t1 * eps);',
+      '  vec3 q2 = p + t2 * eps + nn * metalDisp(p + t2 * eps);',
+      '  vec3 dn = normalize(cross(q1 - q0, q2 - q0));',
+      '  if (dot(dn, nn) < 0.0) dn = -dn;',
+      '  objectNormal = dn;',
+      '}'
+    ].join('\n'));
 
-    var boxGeo = new THREE.BoxGeometry(0.32, 0.32, 0.32);
-    var redBoxes = new THREE.InstancedMesh(boxGeo, heroMats.red, 54);
-    var whiteBoxes = new THREE.InstancedMesh(boxGeo, heroMats.white, 26);
-    var chromeBoxes = new THREE.InstancedMesh(boxGeo, heroMats.chrome, 12);
-    var rnd2 = mulberry(21);
-    var ri = 0, wi = 0, ci = 0;
-    var total = 92, R = 1.78;
-    var e = new THREE.Euler(), qq = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1);
-    for (var k = 0; k < total; k++) {
-      var y = 1 - (k / (total - 1)) * 2;
-      var r = Math.sqrt(Math.max(0, 1 - y * y));
-      var th = k * 2.399963;
-      dir.set(Math.cos(th) * r, y, Math.sin(th) * r).multiplyScalar(R * (0.97 + rnd2() * 0.1));
-      e.set(rnd2() * 6.28, rnd2() * 6.28, rnd2() * 6.28);
-      qq.setFromEuler(e);
-      var k2 = 0.82 + rnd2() * 0.36;
-      sc.set(k2, k2, k2);
-      m.compose(dir, qq, sc);
-      var pick = rnd2();
-      if (pick < 0.62) { redBoxes.setMatrixAt(ri++, m); }
-      else if (pick < 0.9) { whiteBoxes.setMatrixAt(wi++, m); }
-      else { chromeBoxes.setMatrixAt(ci++, m); }
-    }
-    redBoxes.count = ri; whiteBoxes.count = wi; chromeBoxes.count = ci;
-    redBoxes.instanceMatrix.needsUpdate = true;
-    whiteBoxes.instanceMatrix.needsUpdate = true;
-    chromeBoxes.instanceMatrix.needsUpdate = true;
-    heroGroup.add(redBoxes, whiteBoxes, chromeBoxes);
+    shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', [
+      'vec3 transformed = vec3( position ) + normalize( normal ) * metalDisp( position );'
+    ].join('\n'));
+  };
 
-    var ring = [];
-    for (var a2 = 0; a2 < 12; a2++) {
-      var ang = (a2 / 12) * Math.PI * 2;
-      ring.push(new THREE.Vector3(
-        Math.cos(ang) * 2.62,
-        Math.sin(ang) * 1.42 + 0.1,
-        Math.sin(ang * 2) * 0.6
-      ));
-    }
-    var curve = new THREE.CatmullRomCurve3(ring, true, 'catmullrom', 0.4);
-    heroGroup.add(chain(curve, 54, 0.145, 0.048, heroMats.chrome));
-  })();
-  scene.add(heroGroup);
+  var geo = new THREE.SphereGeometry(1, isMobile ? 56 : 80, isMobile ? 40 : 56);
+  var metal = new THREE.Mesh(geo, material);
+  metal.frustumCulled = false;
+  var metalGroup = new THREE.Group();
+  metalGroup.add(metal);
+  scene.add(metalGroup);
 
-  /* ---------- studio: one long chain sweeping the dark ---------- */
-  var studioGroup = new THREE.Group();
-  var studioMats = mats();
-  (function () {
-    var pts = [
-      new THREE.Vector3(-6.4, -0.34, 0),
-      new THREE.Vector3(-3.2, 0.4, 0.9),
-      new THREE.Vector3(0, -0.2, 1.4),
-      new THREE.Vector3(3.4, 0.42, 0.9),
-      new THREE.Vector3(6.6, -0.3, 0)
-    ];
-    var curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
-    studioGroup.add(chain(curve, 54, 0.13, 0.045, studioMats.chrome));
-  })();
-  scene.add(studioGroup);
-
-  /* ---------- work: a chain hanging down to a chrome star ---------- */
-  var workGroup = new THREE.Group();
-  var workMats = mats();
-  (function () {
-    var pts = [
-      new THREE.Vector3(0, 3.4, 0),
-      new THREE.Vector3(0.15, 1.8, 0.4),
-      new THREE.Vector3(-0.1, 0.2, 0.55),
-      new THREE.Vector3(0.05, -1.2, 0.4)
-    ];
-    var curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
-    workGroup.add(chain(curve, 22, 0.125, 0.042, workMats.chrome));
-
-    var star = new THREE.Group();
-    star.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 0), workMats.black));
-    var coneGeo = new THREE.ConeGeometry(0.1, 1.0, 4, 1);
-    var spikes = new THREE.InstancedMesh(coneGeo, workMats.chrome, 12);
-    var m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), dir = new THREE.Vector3();
-    var rnd = mulberry(5);
-    for (var i = 0; i < 12; i++) {
-      dir.set(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1).normalize();
-      q.setFromUnitVectors(UP, dir);
-      p.copy(dir).multiplyScalar(0.62);
-      m.compose(p, q, ONE);
-      spikes.setMatrixAt(i, m);
-    }
-    spikes.instanceMatrix.needsUpdate = true;
-    star.add(spikes);
-    star.position.set(0.05, -1.85, 0.4);
-    workGroup.add(star);
-  })();
-  scene.add(workGroup);
-
-  /* ---------- contact: a card hanging from a chain ---------- */
-  var cardGroup = new THREE.Group();
-  var cardMats = mats();
-  var cardFace, cardTex;
-  function starPath(ctx, cx, cy, spikes, outer, inner) {
-    ctx.beginPath();
-    for (var i = 0; i < spikes * 2; i++) {
-      var r = i % 2 ? inner : outer;
-      var a = (i / (spikes * 2)) * Math.PI * 2 - Math.PI / 2;
-      var px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-  }
-  function drawCard(lang) {
-    var c = document.createElement('canvas');
-    c.width = 768; c.height = 1075;
-    var x = c.getContext('2d');
-    var ar = lang === 'ar';
-    x.fillStyle = '#0B0B0C'; x.fillRect(0, 0, 768, 1075);
-    x.fillStyle = '#C1121F'; x.fillRect(0, 0, 768, 300);
-    x.fillStyle = '#EDEAE3';
-    starPath(x, 610, 150, 12, 92, 34); x.fill();
-    x.fillStyle = '#0B0B0C';
-    starPath(x, 610, 150, 12, 44, 16); x.fill();
-
-    x.fillStyle = '#EDEAE3';
-    x.font = '700 20px "JetBrains Mono", monospace';
-    x.fillText('MODLENTA / ' + (ar ? 'الإسكندرية' : 'ALEXANDRIA'), 64, 78);
-
-    x.textAlign = ar ? 'right' : 'left';
-    x.fillStyle = '#EDEAE3';
-    if (ar) {
-      x.font = '900 74px "Cairo", sans-serif';
-      x.fillText('مصطفى عصام', 704, 470);
-      x.fillStyle = '#9FE8F2';
-      x.font = '700 26px "Cairo", sans-serif';
-      x.fillText('مؤسس وباني MODLENTA', 704, 530);
-    } else {
-      x.font = '900 72px "Archivo", sans-serif';
-      x.fillText('MOSTAFA', 64, 450);
-      x.fillText('ESSAM', 64, 522);
-      x.fillStyle = '#9FE8F2';
-      x.font = '700 22px "JetBrains Mono", monospace';
-      x.fillText('FOUNDER & BUILDER', 64, 588);
-    }
-
-    x.textAlign = 'left';
-    x.fillStyle = '#C1121F'; x.fillRect(64, 900, 120, 4);
-    x.fillStyle = 'rgba(237,234,228,.65)';
-    x.font = '500 20px "JetBrains Mono", monospace';
-    x.fillText(ar ? 'ويب / أنظمة / 3D' : 'WEB / SYSTEMS / 3D', 64, 960);
-    x.fillText(ar ? 'واتساب: @uzmostafa' : 'WA: @uzmostafa', 64, 1000);
-
-    var t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    return t;
-  }
-  (function () {
-    cardTex = drawCard(document.documentElement.lang);
-    var side = new THREE.MeshStandardMaterial({ color: 0x141416, metalness: 0.6, roughness: 0.45 });
-    var faceMat = new THREE.MeshStandardMaterial({ map: cardTex, metalness: 0.15, roughness: 0.62, envMapIntensity: 0.7 });
-    var edge = new THREE.MeshStandardMaterial({ color: 0x8d0f18, metalness: 0.7, roughness: 0.35 });
-    var box = new THREE.Mesh(new THREE.BoxGeometry(1.62, 2.27, 0.045), [edge, edge, edge, edge, faceMat, side]);
-    cardFace = box;
-    var holder = new THREE.Group();
-    holder.add(box);
-    var pts = [
-      new THREE.Vector3(0, 3.6, 0),
-      new THREE.Vector3(0.1, 2.4, 0.2),
-      new THREE.Vector3(0, 1.35, 0.1)
-    ];
-    var curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
-    holder.add(chain(curve, 14, 0.15, 0.05, cardMats.chrome));
-    cardGroup.add(holder);
-  })();
-  scene.add(cardGroup);
-
-  /* ---------- contact: a chain hanging into the dark red ---------- */
-  var contactGroup = new THREE.Group();
-  var contactMats = mats();
-  (function () {
-    var pts = [
-      new THREE.Vector3(0, 0, 0),
-      new THREE.Vector3(0.26, -1.6, 0.3),
-      new THREE.Vector3(-0.1, -3.2, 0.5),
-      new THREE.Vector3(0.32, -5, 0.2)
-    ];
-    var curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
-    contactGroup.add(chain(curve, 26, 0.12, 0.042, contactMats.chrome));
-  })();
-  scene.add(contactGroup);
-
-  /* ---------- layout ---------- */
-  var view = { w: 0, h: 0, vw: 0, vh: 0, mobile: false };
-  var base = { hero: { x: 0, y: 0, s: 1 }, studio: { s: 1 }, work: { s: 1 }, card: { s: 1, x: 0, y: 0 } };
+  /* ---------- layout helpers ---------- */
+  var view = { w: 1, h: 1, vw: 1, vh: 1, mobile: false };
 
   function layout() {
     var w = window.innerWidth, h = window.innerHeight;
@@ -337,38 +231,22 @@
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
-    var vh = 2 * Math.tan(camera.fov * Math.PI / 360) * camera.position.z;
-    view.vh = vh; view.vw = vh * camera.aspect;
+    view.vh = 2 * Math.tan(camera.fov * Math.PI / 360) * camera.position.z;
+    view.vw = view.vh * camera.aspect;
+  }
 
-    if (view.mobile) {
-      base.hero.s = (view.vw * 0.66) / 4.6;
-      base.hero.x = 0;
-      base.hero.y = -vh * 0.33;
-    } else {
-      base.hero.s = (vh * 0.62) / 4.6;
-      base.hero.x = view.vw * 0.20;
-      base.hero.y = -vh * 0.03;
-    }
-    heroGroup.scale.setScalar(base.hero.s);
+  function px2x(px) { return (px / view.w - 0.5) * view.vw; }
+  function px2y(px) { return (0.5 - px / view.h) * view.vh; }
+  function px2s(px) { return (px / view.h) * view.vh; }
 
-    base.studio.s = (view.vw * 1.25) / 13;
-    studioGroup.scale.setScalar(base.studio.s);
-
-    base.work.s = (vh * 0.95) / 6;
-    workGroup.scale.setScalar(base.work.s);
-
-    if (view.mobile) {
-      base.card.s = (view.vw * 0.5) / 2.5;
-      base.card.x = view.vw * 0.16;
-      base.card.y = 0;
-    } else {
-      base.card.s = (vh * 0.42) / 2.6;
-      base.card.x = view.vw * 0.26;
-      base.card.y = 0;
-    }
-    cardGroup.scale.setScalar(base.card.s);
-    contactGroup.scale.setScalar((vh * 0.72) / 5);
-    base.contactX = view.mobile ? view.vw * 0.42 : view.vw * 0.36;
+  /* where the metal sits, in screen pixels, at each end of the story */
+  function heroPose() {
+    if (view.mobile) return { x: view.w * 0.60, y: view.h * 0.735, s: view.w * 0.58 };
+    return { x: view.w * 0.685, y: view.h * 0.50, s: view.h * 0.47 };
+  }
+  function studioPose() {
+    if (view.mobile) return { x: view.w * 0.83, y: view.h * 0.145, s: view.w * 0.36 };
+    return { x: view.w * 0.845, y: view.h * 0.09, s: view.h * 0.37 };
   }
 
   /* ---------- sections ---------- */
@@ -377,122 +255,83 @@
     var el = document.getElementById(id);
     if (el) secs[id] = { el: el, top: 0, h: 1 };
   });
+
   function measure() {
     Object.keys(secs).forEach(function (k) {
       var r = secs[k].el.getBoundingClientRect();
       secs[k].top = r.top + window.scrollY;
       secs[k].h = Math.max(r.height, 1);
     });
-    if (secs.studio) {
-      var sh = secs.studio.el.querySelector('h2');
-      if (sh) {
-        var hr = sh.getBoundingClientRect();
-        secs.studio.headOff = (hr.top + window.scrollY + hr.height / 2) - secs.studio.top;
-      }
-    }
   }
+
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smoothstep(a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
-
-  function fadeMats(list, v) {
-    for (var i = 0; i < list.length; i++) {
-      var m = list[i];
-      if (!m) continue;
-      var arr = Array.isArray(m) ? m : [m];
-      for (var j = 0; j < arr.length; j++) {
-        arr[j].transparent = v < 0.995;
-        arr[j].opacity = v;
-      }
-    }
-  }
-
-  var heroM = [heroMats.chrome, heroMats.red, heroMats.white, heroMats.black];
-  var studioM = [studioMats.chrome];
-  var workM = [workMats.chrome, workMats.black];
-  var cardM = [cardMats.chrome];
+  function lerp(a, b, t) { return a + (b - a) * t; }
 
   /* ---------- loop ---------- */
-  var smooth = window.scrollY || 0;
   var clock = new THREE.Clock();
-  var frames = 0, lastCheck = 0, lowPower = false, running = true, dirty = false;
+  var frames = 0, lastCheck = 0, lowPower = false, running = true, dirty = false, slowSamples = 0;
+  var smooth = window.scrollY || 0;
 
   function tick() {
     if (!running) return;
     requestAnimationFrame(tick);
-    var t = reduce ? 0 : clock.getElapsedTime();
+
     var sy = window.scrollY;
     if (Math.abs(sy - smooth) > view.h * 0.35) smooth = sy;
     else smooth += (sy - smooth) * 0.12;
-    var vh = view.h || window.innerHeight;
 
-    var anyVisible = false;
+    var t = clock.getElapsedTime();
+    var vh = view.h;
 
-    if (secs.hero) {
-      var hp = clamp(smooth / secs.hero.h, 0, 1);
-      var hf = 1 - smoothstep(0.32, 0.82, clamp(sy / secs.hero.h, 0, 1));
-      heroGroup.visible = hf > 0.01;
-      if (heroGroup.visible) {
-        anyVisible = true;
-        heroGroup.position.set(base.hero.x, base.hero.y + hp * 1.6, 0);
-        heroGroup.rotation.y = 0.5 + hp * 2.1 + t * 0.08;
-        heroGroup.rotation.x = -0.06 + hp * 0.25;
-        fadeMats(heroM, hf);
-      }
-    }
-
+    /* 0 = hero pose, 1 = studio pose */
+    var k = 0;
     if (secs.studio) {
-      var headPx = secs.studio.top + (secs.studio.headOff || 220) - sy;
-      var ny = headPx / vh;
-      var sf = smoothstep(1.08, 0.8, ny) * smoothstep(-0.08, 0.24, ny);
-      studioGroup.visible = sf > 0.01;
-      if (studioGroup.visible) {
-        anyVisible = true;
-        studioGroup.position.set(0, (0.5 - ny) * view.vh, 0);
-        studioGroup.rotation.z = -0.045 + Math.sin(t * 0.4) * 0.02;
-        studioGroup.rotation.y = -0.1;
-        fadeMats(studioM, sf * 0.85);
-      }
+      k = clamp((sy + vh * 0.95 - secs.studio.top) / (vh * 0.85), 0, 1);
+      k = smoothstep(0, 1, k);
     }
 
+    /* fade out before the work section takes over */
+    var vis = 1;
     if (secs.work) {
-      var wp = clamp((smooth + vh - secs.work.top) / (secs.work.h + vh), 0, 1);
-      var wpF = clamp((sy + vh - secs.work.top) / (secs.work.h + vh), 0, 1);
-      var wf = smoothstep(0.04, 0.22, wpF) * (1 - smoothstep(0.82, 1, wpF));
-      if (secs.contact) wf *= 1 - clamp((sy + vh - secs.contact.top) / (vh * 0.45), 0, 1);
-      workGroup.visible = !view.mobile && wf > 0.01;
-      if (workGroup.visible) {
-        anyVisible = true;
-        workGroup.position.set(view.vw * 0.3, (0.55 - wp) * view.vh * 0.5, 0);
-        workGroup.rotation.z = Math.sin(t * 0.5) * 0.05 + (0.5 - wp) * 0.12;
-        fadeMats(workM, wf * 0.9);
-      }
+      vis = 1 - clamp((sy + vh * 0.92 - secs.work.top) / (vh * 0.5), 0, 1);
     }
 
-    if (secs.contact) {
-      cardGroup.visible = false;
-      var cpF = clamp((sy + vh - secs.contact.top) / (vh * 0.7), 0, 1);
-      var cf = smoothstep(0.04, 0.5, cpF);
-      contactGroup.visible = !view.mobile && cf > 0.01;
-      if (contactGroup.visible) {
-        anyVisible = true;
-        var topPx = (secs.contact.top - sy) - 70;
-        contactGroup.position.set(base.contactX, (0.5 - topPx / vh) * view.vh, 0);
-        contactGroup.rotation.z = 0.05 + Math.sin(t * 0.35) * 0.015;
-        fadeMats([contactMats.chrome], cf * 0.8);
-      }
-    }
+    var a = heroPose(), b = studioPose();
+    var px = lerp(a.x, b.x, k);
+    var py = lerp(a.y, b.y, k);
+    var size = px2s(lerp(a.s, b.s, k));
 
-    if (anyVisible) { renderer.render(scene, camera); dirty = true; }
+    metalGroup.position.set(px2x(px), px2y(py) + Math.sin(t * 0.6) * view.vh * 0.006, 0);
+    var breathe = 1 + Math.sin(t * 0.85) * 0.015;
+    metalGroup.scale.set(
+      (size / 2) * (1 - k * 0.1) * breathe,
+      (size / 2) * (1 + k * 0.24) * breathe,
+      (size / 2) * (1 - k * 0.1) * breathe
+    );
+    metalGroup.rotation.y = t * 0.16 + k * 0.9;
+    metalGroup.rotation.x = Math.sin(t * 0.23) * 0.18 + k * 0.25;
+    metalGroup.rotation.z = Math.sin(t * 0.31) * 0.1;
+
+    uniforms.uTime.value = reduce ? 0 : t;
+    uniforms.uMorph.value = 0.1 + k * 0.9;
+
+    material.opacity = vis;
+    material.transparent = vis < 0.995;
+    metalGroup.visible = vis > 0.01;
+
+    if (metalGroup.visible) { renderer.render(scene, camera); dirty = true; }
     else if (dirty) { renderer.clear(); dirty = false; }
 
     frames++;
     var now = performance.now();
     if (!lastCheck) lastCheck = now;
-    if (now - lastCheck > 1200) {
+    if (now - lastCheck > 1400) {
       var fps = frames * 1000 / (now - lastCheck);
-      if (!lowPower && fps < 42) {
-        lowPower = true;
-        renderer.setPixelRatio(Math.min(1, dpr));
+      if (fps < 40) { slowSamples++; } else { slowSamples = 0; }
+      if (slowSamples >= 2) {
+        if (!lowPower) { lowPower = true; renderer.setPixelRatio(Math.min(1.35, dpr)); slowSamples = 0; }
+        else if (renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); }
       }
       frames = 0; lastCheck = now;
     }
@@ -505,44 +344,20 @@
     clearTimeout(window.__rl);
     window.__rl = setTimeout(refresh, 180);
   }, { passive: true });
+  window.addEventListener('orientationchange', function () { setTimeout(refresh, 350); }, { passive: true });
   window.addEventListener('scroll', function () {
     clearTimeout(window.__mt);
-    window.__mt = setTimeout(measure, 160);
+    window.__mt = setTimeout(measure, 180);
   }, { passive: true });
-  window.addEventListener('orientationchange', function () { setTimeout(refresh, 350); }, { passive: true });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { running = false; }
     else if (!running) { running = true; clock.start(); tick(); }
   });
-  document.addEventListener('langchange', function (e) {
-    if (!cardFace) return;
-    var t2 = drawCard(e.detail && e.detail.lang === 'ar' ? 'ar' : 'en');
-    var old = cardFace.material[4].map;
-    cardFace.material[4].map = t2;
-    cardFace.material[4].needsUpdate = true;
-    if (old) old.dispose();
-  });
-
-  function mulberry(a) {
-    return function () {
-      a |= 0; a = a + 0x6D2B79F5 | 0;
-      var t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
 
   refresh();
-  setTimeout(measure, 600);
-  setTimeout(measure, 2000);
+  setTimeout(measure, 700);
+  setTimeout(measure, 2200);
   window.addEventListener('load', refresh);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () {
-      if (!cardFace) return;
-      var t3 = drawCard(document.documentElement.lang);
-      cardFace.material[4].map = t3;
-      cardFace.material[4].needsUpdate = true;
-    });
-  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   tick();
 })();
