@@ -16,8 +16,13 @@
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-<canvas id="gl" aria-hidden="true"></canvas>
-<div class="poster" aria-hidden="true"></div>
+<div class="screens" aria-hidden="true">
+  <figure class="panel"><picture><source media="(max-width:859px)" srcset="./shot-waraqa-m.jpg"><img src="./shot-waraqa-d.jpg" alt="" width="1100" height="688" decoding="async"></picture></figure>
+  <figure class="panel"><picture><source media="(max-width:859px)" srcset="./shot-keystone-m.jpg"><img src="./shot-keystone-d.jpg" alt="" width="1100" height="688" decoding="async"></picture></figure>
+  <figure class="panel"><picture><source media="(max-width:859px)" srcset="./shot-modlenta-m.jpg"><img src="./shot-modlenta-d.jpg" alt="" width="1100" height="688" decoding="async"></picture></figure>
+  <figure class="panel panel--extra"><img src="./shot-mawaid-d.jpg" alt="" width="1100" height="688" decoding="async" loading="lazy"></figure>
+  <figure class="panel panel--extra"><img src="./shot-khayt-d.jpg" alt="" width="1100" height="688" decoding="async" loading="lazy"></figure>
+</div>
 
 <header class="hdr" id="hdr">
   <a class="brand" href="#top" aria-label="Mostafa Essam, top of page">
@@ -186,8 +191,7 @@
 
 </main>
 
-<script src="./three.min.js" defer></script>
-<script src="./scene.js" defer></script>
+<script src="./screens.js" defer></script>
 <script src="./site.js" defer></script>
 </body>
 </html>
