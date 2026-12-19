@@ -118,10 +118,31 @@
     };
   }
 
+
+  /* ---- scene four: three rules, each arriving and leaving in turn ---- */
+  function sceneFour(sc) {
+    var items = [].slice.call(sc.querySelectorAll('.s4__item'));
+    var bar = sc.querySelector('.prog i');
+    var rtl = document.documentElement.dir === 'rtl';
+    var sgn = rtl ? -1 : 1;
+    return function (p) {
+      items.forEach(function (el, i) {
+        var inA = out(seg(p, 0.04 + i * 0.22, 0.26 + i * 0.22));
+        var outA = ease(seg(p, 0.30 + i * 0.22, 0.44 + i * 0.22));
+        var dir = i % 2 === 0 ? -1 : 1;
+        var x = (1 - inA) * 52 * sgn * dir;
+        var y = -outA * 26;
+        put(el, x, y, 0, 1, clamp(inA * 1.5, 0, 1) * (1 - outA));
+        el.style.pointerEvents = inA > 0.6 && outA < 0.4 ? 'auto' : 'none';
+      });
+      if (bar) bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    };
+  }
+
   var updaters = [];
   scenes.forEach(function (sc) {
     var kind = sc.getAttribute('data-scene');
-    var fn = kind === 'two' ? sceneTwo : (kind === 'three' ? sceneThree : sceneOne);
+    var fn = kind === 'two' ? sceneTwo : (kind === 'three' ? sceneThree : (kind === 'four' ? sceneFour : sceneOne));
     updaters.push({ sc: sc, fn: fn(sc) });
   });
 

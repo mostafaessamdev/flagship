@@ -101,3 +101,15 @@ html[dir="rtl"] .s3__all{right:auto;left:var(--pad)}
   .s3__h{top:clamp(64px,11vh,110px)}
   .rail{bottom:clamp(96px,16vh,170px)}
 }
+
+/* scene four: how we work, one rule at a time */
+.s4__label{position:absolute;z-index:4;left:var(--pad);right:var(--pad);top:clamp(74px,12vh,124px);margin:0;color:rgba(237,234,228,.55)}
+.s4__list{position:absolute;z-index:4;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);
+  margin:0;padding:0;list-style:none;height:clamp(220px,42vh,340px)}
+.s4__item{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;will-change:transform,opacity}
+.s4__n{color:var(--lime);font-size:11px;margin-bottom:14px}
+.s4__t{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.04em;line-height:.9;text-transform:uppercase;
+  font-size:clamp(34px,10.4vw,104px);color:#EDEAE4}
+html[lang="ar"] .s4__t{font-family:var(--ar);letter-spacing:0;line-height:1.06;font-size:clamp(30px,8.6vw,88px)}
+.s4__d{margin:clamp(14px,2.4vh,22px) 0 0;max-width:38ch;font-size:clamp(13px,1.15vw,16px);line-height:1.55;color:rgba(237,234,228,.7)}
+html[dir="rtl"] .s4__item{text-align:right}
