@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mostafa Essam — Websites you can feel</title>
+<meta name="description" content="Mostafa Essam, founder and builder of MODLENTA in Alexandria. Tactile 3D websites and the systems behind them. Seventeen builds live.">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:title" content="Mostafa Essam — Websites you can feel">
+<meta property="og:description" content="Founder and builder of MODLENTA, Alexandria. Tactile 3D websites and the systems behind them.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23C1121F'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.4' d='M4 26 10 10l7 8 7-11 6 19'/%3E%3C/svg%3E">
+<link rel="preload" href="./Archivo-79dc5e1034.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="poster" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="#top" aria-label="Mostafa Essam, top of page">
+    <svg class="brand__mark" viewBox="0 0 34 34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 27 9 9l8 9L26 5l5 22-6-1-2-10-6 8-7-8-2 10z"/></svg>
+    <span class="brand__txt">MOSTAFA ESSAM</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#studio" data-en="STUDIO" data-ar="الاستوديو">STUDIO</a>
+    <a href="#work" data-en="WORK" data-ar="الشغل">WORK</a>
+    <a href="#contact" data-en="CONTACT" data-ar="تواصل">CONTACT</a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">
+    <span data-l="en">EN</span><i></i><span data-l="ar">ع</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <div class="hero__grid">
+      <div class="hero__lead">
+        <p class="eyebrow mono rv" data-en="PORTFOLIO, VOL. 01 / ALEXANDRIA, EGYPT" data-ar="بورتفوليو، عدد ٠١ / الإسكندرية، مصر">PORTFOLIO, VOL. 01 / ALEXANDRIA, EGYPT</p>
+        <h1 class="display rv" data-en="I BUILD WEBSITES YOU CAN FEEL." data-ar="أبني مواقع تقدر تلمسها." style="--d:.08s">I BUILD WEBSITES YOU CAN FEEL.</h1>
+        <div class="hero__cta rv" style="--d:.16s">
+          <a class="btn btn--solid" href="#work"><span data-en="SEE THE WORK" data-ar="شوف الشغل">SEE THE WORK</span><b class="dot" aria-hidden="true">↗</b></a>
+          <a class="btn btn--ghost" href="https://wa.me/uzmostafa" target="_blank" rel="noopener"><span data-en="START A PROJECT" data-ar="ابدأ مشروع">START A PROJECT</span><b class="dot dot--ink" aria-hidden="true">↗</b></a>
+        </div>
+      </div>
+      <div class="hero__side rv" style="--d:.24s">
+        <p class="badge mono"><i aria-hidden="true"></i><span data-en="100% HAND-BUILT" data-ar="مبني بإيدي ١٠٠٪">100% HAND-BUILT</span></p>
+        <p class="micro" data-en="MOSTAFA ESSAM runs a founder-led studio in Alexandria. I design and build tactile 3D websites, and the systems behind them, for brands that do not want to look like templates." data-ar="مصطفى عصام، استوديو صغير يقوده صاحبه في الإسكندرية. أصمم وأبني مواقع ثلاثية الأبعاد ملموسة، والأنظمة اللي وراها، لبراندات مش عايزة تشبه القوالب.">MOSTAFA ESSAM runs a founder-led studio in Alexandria. I design and build tactile 3D websites, and the systems behind them, for brands that do not want to look like templates.</p>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true" data-en="MOSTAFA" data-ar="مصطفى">MOSTAFA</div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip__in mono">
+      <span data-en="MODLENTA / FOUNDER-LED" data-ar="MODLENTA / بإيد صاحبه">MODLENTA / FOUNDER-LED</span><b>·</b>
+      <span data-en="17 BUILDS LIVE" data-ar="١٧ شغلانة لايف">17 BUILDS LIVE</span><b>·</b>
+      <span data-en="ARABIC + ENGLISH" data-ar="عربي + إنجليزي">ARABIC + ENGLISH</span><b>·</b>
+      <span data-en="ALEXANDRIA, EG" data-ar="الإسكندرية، مصر">ALEXANDRIA, EG</span>
+    </div>
+  </div>
+
+  <section class="sect studio" id="studio">
+    <div class="sect__in">
+      <p class="label mono rv" data-en="01 / STUDIO" data-ar="٠١ / الاستوديو">01 / STUDIO</p>
+      <h2 class="display slice rv" data-text="FOUNDER-LED. NO HANDOFFS." data-en="FOUNDER-LED. NO HANDOFFS." data-ar="شغل بإيدي. من غير وسطاء.">FOUNDER-LED. NO HANDOFFS.</h2>
+      <div class="studio__body">
+        <p class="lead rv" data-en="I am Mostafa Essam. I study engineering at Pharos University in Alexandria and I run MODLENTA, a studio of one. Everything on this page I designed, built and shipped myself, from the first sketch to the last line of code." data-ar="أنا مصطفى عصام. بدرس هندسة في جامعة فاروس بالإسكندرية، وبشغّل MODLENTA، استوديو من شخص واحد. كل حاجة في الصفحة دي أنا صممتها وبنتها ونزلتها بنفسي، من أول رسمة لآخر سطر كود.">I am Mostafa Essam. I study engineering at Pharos University in Alexandria and I run MODLENTA, a studio of one. Everything on this page I designed, built and shipped myself, from the first sketch to the last line of code.</p>
+        <p class="rv" data-en="Seventeen builds are live right now: an exam generator, a clinic day book, a shop ledger, queue systems, an accessibility app, a browser game. If it is on the internet, it works, and you can open it and try it." data-ar="١٧ شغلانة شغالة لايف دلوقتي: مولّد امتحانات، دفتر يوم عيادة، دفتر حسابات محل، أنظمة طوابير، تطبيق للمكفوفين، ولعبة في المتصفح. اللي على النت شغال فعلاً، تقدر تفتحه وتجربه.">Seventeen builds are live right now: an exam generator, a clinic day book, a shop ledger, queue systems, an accessibility app, a browser game. If it is on the internet, it works, and you can open it and try it.</p>
+      </div>
+
+      <ul class="svc">
+        <li class="rv">
+          <span class="svc__n mono">01</span>
+          <span class="svc__t" data-en="SOFTWARE" data-ar="برمجيات">SOFTWARE</span>
+          <span class="svc__d" data-en="Custom software, web apps and platforms built around how a business actually works." data-ar="سوفتوير مخصص وتطبيقات ويب ومنصات مبنية على طريقة شغل البيزنس الحقيقية.">Custom software, web apps and platforms built around how a business actually works.</span>
+        </li>
+        <li class="rv">
+          <span class="svc__n mono">02</span>
+          <span class="svc__t" data-en="AI &amp; AUTOMATION" data-ar="ذكاء اصطناعي وأتمتة">AI &amp; AUTOMATION</span>
+          <span class="svc__d" data-en="Assistants, chatbots and automation that take the repetitive work off the desk." data-ar="مساعدين وشات بوتس وأتمتة بتشيل الشغل المتكرر من على المكتب.">Assistants, chatbots and automation that take the repetitive work off the desk.</span>
+        </li>
+        <li class="rv">
+          <span class="svc__n mono">03</span>
+          <span class="svc__t" data-en="WEB" data-ar="ويب">WEB</span>
+          <span class="svc__d" data-en="Fast, accessible sites, landing pages, shops and custom 3D experiences." data-ar="مواقع سريعة ومتاحة، لاندنج بيدجز، متاجر، وتجارب ثلاثية الأبعاد.">Fast, accessible sites, landing pages, shops and custom 3D experiences.</span>
+        </li>
+        <li class="rv">
+          <span class="svc__n mono">04</span>
+          <span class="svc__t" data-en="PRODUCT DESIGN" data-ar="تصميم منتجات">PRODUCT DESIGN</span>
+          <span class="svc__d" data-en="UI, UX, prototypes and design systems that make a product easy to use." data-ar="واجهات وتجربة مستخدم وبروتوتايبس وأنظمة تصميم تخلي المنتج سهل.">UI, UX, prototypes and design systems that make a product easy to use.</span>
+        </li>
+        <li class="rv">
+          <span class="svc__n mono">05</span>
+          <span class="svc__t" data-en="DIGITALISATION" data-ar="تحويل رقمي">DIGITALISATION</span>
+          <span class="svc__d" data-en="Connect the systems that do not talk to each other, and drop the paperwork." data-ar="ربط الأنظمة المفصولة عن بعضها، وشيل الورق من النص.">Connect the systems that do not talk to each other, and drop the paperwork.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect work" id="work">
+    <div class="sect__in">
+      <p class="label mono rv" data-en="02 / SELECTED WORK" data-ar="٠٢ / شغل مختار">02 / SELECTED WORK</p>
+      <h2 class="display rv" data-en="LIVE BUILDS." data-ar="شغال لايف.">LIVE BUILDS.</h2>
+      <div class="rows">
+        <a class="row rv" href="https://mostafaessamdev.github.io/waraqa/" target="_blank" rel="noopener">
+          <span class="row__n mono">01</span>
+          <span class="row__main"><span class="row__name">WARAQA</span><span class="row__meta" data-en="An Arabic exam generator for tutors, with answer keys and a gradebook." data-ar="مولّد امتحانات عربي للمدرسين الخصوصيين، بمفاتيح إجابة ودفتر درجات.">An Arabic exam generator for tutors, with answer keys and a gradebook.</span></span>
+          <span class="row__go mono">OPEN ↗</span>
+        </a>
+        <a class="row rv" href="https://wit-inspection-tool.onrender.com" target="_blank" rel="noopener">
+          <span class="row__n mono">02</span>
+          <span class="row__main"><span class="row__name">WEBSITE INSPECTION TOOL</span><span class="row__meta" data-en="Scans a page, grades it and explains every fix in plain language." data-ar="بيفحص صفحة ويب، يقيّمها، ويشرح كل مشكلة وحلّها بكلام بسيط.">Scans a page, grades it and explains every fix in plain language.</span></span>
+          <span class="row__go mono">OPEN ↗</span>
+        </a>
+        <a class="row rv" href="https://mostafaessamdev.github.io/khayt/" target="_blank" rel="noopener">
+          <span class="row__n mono">03</span>
+          <span class="row__main"><span class="row__name">KHAYT</span><span class="row__meta" data-en="Tailoring work orders with measurements, deposits and delivery stages." data-ar="أوامر شغل للترزية بالقياسات والعربون ومراحل التسليم.">Tailoring work orders with measurements, deposits and delivery stages.</span></span>
+          <span class="row__go mono">OPEN ↗</span>
+        </a>
+        <a class="row rv" href="https://mostafaessamdev.github.io/dawr/" target="_blank" rel="noopener">
+          <span class="row__n mono">04</span>
+          <span class="row__main"><span class="row__name">DAWR</span><span class="row__meta" data-en="Queue tickets, three service counters and a waiting-room screen." data-ar="تذاكر طوابير، ثلاث شبابيك خدمة، وشاشة انتظار.">Queue tickets, three service counters and a waiting-room screen.</span></span>
+          <span class="row__go mono">OPEN ↗</span>
+        </a>
+        <a class="row rv" href="https://mostafaessamdev.github.io/mawaid/" target="_blank" rel="noopener">
+          <span class="row__n mono">05</span>
+          <span class="row__main"><span class="row__name">MAWAID</span><span class="row__meta" data-en="A dental clinic day book: slots, check-in, completed visits, no-shows." data-ar="دفتر يوم عيادة أسنان: مواعيد، حضور، زيارات مكتملة، وغياب.">A dental clinic day book: slots, check-in, completed visits, no-shows.</span></span>
+          <span class="row__go mono">OPEN ↗</span>
+        </a>
+        <a class="row rv" href="https://mostafaessamdev.github.io/keystone/" target="_blank" rel="noopener">
+          <span class="row__n mono">06</span>
+          <span class="row__main"><span class="row__name">KEYSTONE</span><span class="row__meta" data-en="Configure a 3D keyboard and watch the price move as you build it." data-ar="ظبّط كيبورد ثلاثي الأبعاد وشوف السعر بيتحرك وأنت بتظبط.">Configure a 3D keyboard and watch the price move as you build it.</span></span>
+          <span class="row__go mono">OPEN ↗</span>
+        </a>
+        <a class="row rv" href="https://mostafaessamdev.github.io/nexus/" target="_blank" rel="noopener">
+          <span class="row__n mono">07</span>
+          <span class="row__main"><span class="row__name">NEXUS</span><span class="row__meta" data-en="Camera, text reading and spoken answers for blind users." data-ar="كاميرا وقراءة نص وإجابات بالصوت للمكفوفين.">Camera, text reading and spoken answers for blind users.</span></span>
+          <span class="row__go mono">OPEN ↗</span>
+        </a>
+        <a class="row rv" href="https://mostafaessamdev.github.io/dont-look-back/" target="_blank" rel="noopener">
+          <span class="row__n mono">08</span>
+          <span class="row__main"><span class="row__name">DON'T LOOK BACK</span><span class="row__meta" data-en="A five-level horror game that runs in the browser, on a phone too." data-ar="لعبة رعب بخمس مراحل بتشتغل في المتصفح، وعلى الموبايل كمان.">A five-level horror game that runs in the browser, on a phone too.</span></span>
+          <span class="row__go mono">OPEN ↗</span>
+        </a>
+        <a class="row rv" href="https://mostafaessamdev.github.io/signal/" target="_blank" rel="noopener">
+          <span class="row__n mono">09</span>
+          <span class="row__main"><span class="row__name">SIGNAL</span><span class="row__meta" data-en="A SaaS analytics dashboard with real filters, charts and CSV export." data-ar="داشبورد تحليلات SaaS بفلاتر وشارتس وتصدير CSV.">A SaaS analytics dashboard with real filters, charts and CSV export.</span></span>
+          <span class="row__go mono">OPEN ↗</span>
+        </a>
+      </div>
+      <a class="all rv mono" href="https://mostafaessamdev.github.io/modlenta/" target="_blank" rel="noopener" data-en="ALL 17 BUILDS LIVE AT MODLENTA ↗" data-ar="كل الـ١٧ شغلانة لايف على MODLENTA ↗">ALL 17 BUILDS LIVE AT MODLENTA ↗</a>
+
+      <div class="recog">
+        <p class="label mono rv" data-en="03 / RECOGNITION" data-ar="٠٣ / تقدير">03 / RECOGNITION</p>
+        <ul class="recog__list">
+          <li class="rv"><span class="mono">2026</span><span data-en="NASA SPACE APPS CHALLENGE / LIFELOOP" data-ar="ناسا سبيس آبس تشالنج / LIFELOOP">NASA SPACE APPS CHALLENGE / LIFELOOP</span></li>
+          <li class="rv"><span class="mono">ALX</span><span data-en="PHAROS UNIVERSITY / ENGINEERING" data-ar="جامعة فاروس / كلية الهندسة">PHAROS UNIVERSITY / ENGINEERING</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect contact" id="contact">
+    <div class="sect__in">
+      <p class="label mono rv" data-en="04 / CONTACT" data-ar="٠٤ / تواصل">04 / CONTACT</p>
+      <h2 class="display contact__h rv" data-en="LET'S MAKE SOMETHING PEOPLE WANT TO TOUCH." data-ar="خلّينا نعمل حاجة الناس تحب تلمسها.">LET'S MAKE SOMETHING PEOPLE WANT TO TOUCH.</h2>
+      <div class="contact__cta rv">
+        <a class="btn btn--hot" href="https://wa.me/uzmostafa" target="_blank" rel="noopener"><span data-en="START A PROJECT" data-ar="ابدأ مشروع">START A PROJECT</span><b class="dot" aria-hidden="true">↗</b></a>
+        <p class="micro" data-en="One line is enough. I answer in Arabic and English. WhatsApp @uzmostafa." data-ar="سطر واحد يكفي. بردّ بالعربي والإنجليزي. واتساب @uzmostafa.">One line is enough. I answer in Arabic and English. WhatsApp @uzmostafa.</p>
+      </div>
+    </div>
+    <footer class="foot">
+      <span class="mono" data-en="© 2026 MOSTAFA ESSAM / ALEXANDRIA, EGYPT" data-ar="© ٢٠٢٦ مصطفى عصام / الإسكندرية، مصر">© 2026 MOSTAFA ESSAM / ALEXANDRIA, EGYPT</span>
+      <span class="foot__links mono">
+        <a href="https://mostafaessamdev.github.io/modlenta/" target="_blank" rel="noopener">MODLENTA ↗</a>
+        <a href="https://github.com/mostafaessamdev" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a href="https://mostafa-essam-eng.github.io/portfolio/" target="_blank" rel="noopener" data-en="OLD PORTFOLIO ↗" data-ar="البورتفوليو القديم ↗">OLD PORTFOLIO ↗</a>
+      </span>
+    </footer>
+  </section>
+
+</main>
+
+<script src="./three.min.js" defer></script>
+<script src="./scene.js" defer></script>
+<script src="./site.js" defer></script>
+</body>
+</html>
