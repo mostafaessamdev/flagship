@@ -30,6 +30,15 @@
         { x: .820, y: .800, w: .170, rx: 6, ry: -18, rz: 2,  z: -420, o: 0 },
         { x: .620, y: .820, w: .150, rx: 6, ry: -12, rz: -4, z: -460, o: 0 }
       ],
+      /* Arabic hero: the wordmark sits ~130px higher than in English, so the
+         deck is lifted and slightly smaller to clear the letters. */
+      heroAr: [
+        { x: .715, y: .4794, w: .2967, rx: 5, ry: -16, rz: -2, z: 0,    o: 1 },
+        { x: .887, y: .3494, w: .1978, rx: 6, ry: -20, rz: 4,  z: -180, o: .92 },
+        { x: .615, y: .1994, w: .1591, rx: 7, ry: -14, rz: -6, z: -320, o: .70 },
+        { x: .820, y: .7344, w: .1462, rx: 6, ry: -18, rz: 2,  z: -420, o: 0 },
+        { x: .620, y: .7544, w: .1290, rx: 6, ry: -12, rz: -4, z: -460, o: 0 }
+      ],
       studio: [
         { x: .735, y: .245, w: .160, rx: 5, ry: -18, rz: -7, z: 0,    o: 1 },
         { x: .795, y: .232, w: .160, rx: 5, ry: -14, rz: -4, z: -60,  o: 1 },
@@ -43,6 +52,11 @@
         { x: .600, y: .735, w: .285, rx: 2, ry: -10, rz: -5, z: 0,    o: 1 },
         { x: .360, y: .715, w: .215, rx: 3, ry: -14, rz: -10, z: -140, o: .90 },
         { x: .840, y: .695, w: .205, rx: 4, ry: -6,  rz: 5,  z: -260, o: .85 }
+      ],
+      heroAr: [
+        { x: .600, y: .7066, w: .268, rx: 2, ry: -10, rz: -5, z: 0,    o: 1 },
+        { x: .360, y: .6866, w: .202, rx: 3, ry: -14, rz: -10, z: -140, o: .90 },
+        { x: .840, y: .6666, w: .193, rx: 4, ry: -6,  rz: 5,  z: -260, o: .85 }
       ],
       studio: [
         { x: .860, y: .160, w: .195, rx: 2, ry: -8, rz: 4,  z: 0,    o: 1 },
@@ -95,7 +109,8 @@
     var set = POSES[view.mob ? 'm' : 'd'];
     for (var i = 0; i < panels.length; i++) {
       var el = panels[i];
-      var a = set.hero[i], b = set.studio[i];
+      var hero = (mirrored && set.heroAr) ? set.heroAr : set.hero;
+      var a = hero[i], b = set.studio[i];
       if (!a || !b) { el.style.opacity = 0; continue; }
 
       var p = smoothstep(0, 1, clamp((k - i * 0.06) / 0.8, 0, 1));
