@@ -1,0 +1,15 @@
+/* Technological background layer: perspective grid, node network, scan lines. */
+.tech{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  width:100%;height:100%;display:block;
+}
+.hud{position:fixed;inset:0;z-index:1;pointer-events:none;color:rgba(237,234,228,.30)}
+.hud span{position:absolute;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.hud .hud--tl{top:calc(env(safe-area-inset-top,0px) + 74px);left:var(--pad)}
+.hud .hud--tr{top:calc(env(safe-area-inset-top,0px) + 74px);right:var(--pad);text-align:right}
+.hud .hud--bl{bottom:calc(env(safe-area-inset-bottom,0px) + 60px);left:var(--pad)}
+.hud .hud--br{bottom:calc(env(safe-area-inset-bottom,0px) + 60px);right:var(--pad);text-align:right}
+.hud .hud--bl,.hud .hud--br{display:none}
+@media (min-width:860px){.hud .hud--bl,.hud .hud--br{display:block}}
+.hud i{display:inline-block;width:18px;height:1px;background:rgba(198,245,66,.5);vertical-align:middle;margin-inline-end:8px}
+@media (prefers-reduced-motion: reduce){.hud{opacity:.5}}
