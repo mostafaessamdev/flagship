@@ -127,8 +127,8 @@
     var sgn = rtl ? -1 : 1;
     return function (p) {
       items.forEach(function (el, i) {
-        var inA = out(seg(p, 0.04 + i * 0.22, 0.26 + i * 0.22));
-        var outA = ease(seg(p, 0.30 + i * 0.22, 0.44 + i * 0.22));
+        var inA = out(seg(p, 0.02 + i * 0.30, 0.16 + i * 0.30));
+        var outA = ease(seg(p, 0.22 + i * 0.30, 0.30 + i * 0.30));
         var dir = i % 2 === 0 ? -1 : 1;
         var x = (1 - inA) * 52 * sgn * dir;
         var y = -outA * 26;
