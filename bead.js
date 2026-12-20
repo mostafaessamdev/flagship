@@ -408,36 +408,64 @@
   }
 
   // sample the whole box, not just its centre: corners were letting a preview slip under an edge
-  function score(point, half, fr) {
-    if (onEmbed(point, half, fr)) return { ok: false, text: 99 };
-    var r = half * 0.9, text = 0;
+  function overlapArea(point, half, fr) {
+    var x0 = point.x - half, x1 = point.x + half, y0 = point.y - half, y1 = point.y + half, area = 0;
+    for (var i = 0; i < fr.length; i++) {
+      var r = fr[i];
+      var ix = Math.min(x1, r.right) - Math.max(x0, r.left);
+      var iy = Math.min(y1, r.bottom) - Math.max(y0, r.top);
+      if (ix > 0 && iy > 0) area += ix * iy;
+    }
+    return area;
+  }
+
+  function cost(point, half, fr, withText) {
+    var c = 0;
+    if (overlapArea(point, half, fr) > 0) c += 5000;
+    if (point.y - half < 92) c += 60;   // the header band: legal, but only if nothing better exists
+    var r = half * 0.9, W = window.innerWidth, H = window.innerHeight;
     for (var i = -1; i <= 1; i++) {
       for (var j = -1; j <= 1; j++) {
         var x = point.x + i * r, y = point.y + j * r;
-        if (x < 2 || x > window.innerWidth - 2 || y < 2 || y > window.innerHeight - 2) return { ok: false, text: 99 };
+        if (x < 2 || x > W - 2 || y < 2 || y > H - 2) { c += 4000; continue; }
         var el = document.elementFromPoint(x, y);
-        if (busy(el)) return { ok: false, text: 99 };
-        if (texty(el)) text++;
+        if (!el) { c += 4; continue; }
+        if (el.closest && el.closest('#bead')) continue;
+        if (busy(el)) c += 200;
+        else if (texty(el)) c += 1;
       }
     }
-    return { ok: true, text: text };
+    if (withText) {
+      var leftSide = point.x < W * 0.5;
+      var tw = Math.min(W * 0.44, 210), th = 54, gap = 12;
+      var x0 = leftSide ? point.x + half + gap : point.x - half - gap - tw;
+      var y0 = point.y - th / 2;
+      var pts = [[x0, y0], [x0 + tw, y0], [x0, y0 + th], [x0 + tw, y0 + th], [x0 + tw / 2, y0 + th / 2]];
+      for (var k = 0; k < pts.length; k++) {
+        if (pts[k][0] < 4 || pts[k][0] > W - 4) { c += 4000; continue; }
+        var e2 = document.elementFromPoint(pts[k][0], pts[k][1]);
+        if (e2 && e2.closest && e2.closest('#bead')) continue;
+        if (busy(e2)) c += 120;
+        else if (texty(e2)) c += 1;
+      }
+    }
+    return c;
   }
 
-  // when the bead is about to speak, its line needs room too
-  function clearWithText(point, half) {
-    if (!score(point, half, embeds()).ok) return false;
-    var W = window.innerWidth;
-    var leftSide = point.x < W * 0.5;
-    var tw = Math.min(W * 0.44, 210), th = 54, gap = 12;
-    var x0 = leftSide ? point.x + half + gap : point.x - half - gap - tw;
-    var y0 = point.y - th / 2;
-    var pts = [[x0, y0], [x0 + tw, y0], [x0, y0 + th], [x0 + tw, y0 + th], [x0 + tw / 2, y0 + th / 2]];
-    for (var i = 0; i < pts.length; i++) {
-      if (pts[i][0] < 4 || pts[i][0] > W - 4) return false;
-      var el = document.elementFromPoint(pts[i][0], pts[i][1]);
-      if (busy(el)) return false;
+  // a grid of positions across the whole viewport, for when the fixed spots are all taken
+  function grid() {
+    var W = window.innerWidth, H = window.innerHeight;
+    var r = (rect.w || 74) / 2, m = 8;
+    var out = [];
+    for (var i = 0; i <= 8; i++) {
+      for (var j = 0; j <= 12; j++) {
+        out.push({
+          x: m + r + (W - 2 * (m + r)) * (i / 8),
+          y: m + r + (H - 2 * (m + r)) * (j / 12)
+        });
+      }
     }
-    return true;
+    return out;
   }
 
   function progress() {
@@ -449,26 +477,33 @@
     var list = spots();
     var fr = embeds();
     var start = Math.round(progress() * (list.length - 1));
+    var base = list[start];
     var half = (rect.w || 74) / 2 + 6;
     var here = { x: target.x, y: target.y };
 
-    // order: where we are now first (so it only moves when it has to), then scroll order
     var order = [];
-    if (withText || placed) order.push(here);
+    if (placed) order.push(here);
     for (var k = 0; k < list.length; k++) order.push(list[(start + k) % list.length]);
+    var gr = grid();
+    gr.sort(function (a, b) {
+      var da = Math.abs(a.x - base.x) + Math.abs(a.y - base.y);
+      var db = Math.abs(b.x - base.x) + Math.abs(b.y - base.y);
+      return da - db;
+    });
+    order = order.concat(gr);
 
-    var clean = null, least = null, leastText = 999;
+    var best = null, bestCost = 1e18, bestD = 1e18;
     for (var i = 0; i < order.length; i++) {
       var c = order[i];
-      var sc = score(c, half, fr);
-      if (!sc.ok) continue;
-      if (withText && !clearWithText(c, half)) continue;
-      if (sc.text === 0) { clean = c; break; }
-      if (sc.text < leastText) { leastText = sc.text; least = c; }
+      var cc = cost(c, half, fr, withText);
+      if (cc === 0) { best = c; bestCost = 0; break; }
+      var d = Math.abs(c.x - base.x) + Math.abs(c.y - base.y);
+      if (cc < bestCost || (cc === bestCost && d < bestD)) { best = c; bestCost = cc; bestD = d; }
     }
-    if (clean) { target = clean; window.__bead = { x: Math.round(clean.x), y: Math.round(clean.y), text: 0 }; return; }
-    if (least) { target = least; window.__bead = { x: Math.round(least.x), y: Math.round(least.y), text: leastText }; return; }
-    // nothing clear anywhere (a full screen of content): stay put rather than jump into it
+    if (best) {
+      target = best;
+      window.__bead = { x: Math.round(best.x), y: Math.round(best.y), cost: bestCost };
+    }
   }
 
   function place() {
@@ -610,7 +645,7 @@
     if (now > checkAt) {
       checkAt = now + 600;
       var h2 = (rect.w || 74) / 2 + 6;
-      if (!score({ x: target.x, y: target.y }, h2, embeds()).ok) revisit();
+      if (cost({ x: target.x, y: target.y }, h2, embeds(), speaking) > 0) revisit();
     }
 
     gl.uniform1f(U.uTime, (now - t0) / 1000);
