@@ -375,18 +375,57 @@
     return !!(el.closest && el.closest('a,button,h1,h2,h3,h4,input,textarea,select,label,video,iframe'));
   }
 
-  function clear(point, half) {
-    var pts = [[0, 0], [-half, -half], [half, -half], [-half, half], [half, half]];
-    for (var i = 0; i < pts.length; i++) {
-      var el = document.elementFromPoint(point.x + pts[i][0], point.y + pts[i][1]);
-      if (busy(el)) return false;
+  // text-bearing elements: a word of copy is something to avoid when there is room elsewhere
+  function texty(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.closest && el.closest('#bead')) return false;
+    if (el.matches && el.matches('p,span,li,h1,h2,h3,h4,h5,h6,a,button,label,strong,em,b,i,small,code,pre,figcaption,td,th,dt,dd,img,video,iframe,svg,canvas')) return true;
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var n = el.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim().length > 1) return true;
     }
-    return true;
+    return false;
+  }
+
+  // generated previews and other embeds: never sit on one, whatever it contains
+  function embeds() {
+    var out = [];
+    var list = document.querySelectorAll('iframe, video, object, embed');
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i].getBoundingClientRect();
+      if (r.width > 2 && r.height > 2) out.push(r);
+    }
+    return out;
+  }
+
+  function onEmbed(point, half, fr) {
+    var x0 = point.x - half, x1 = point.x + half, y0 = point.y - half, y1 = point.y + half;
+    for (var i = 0; i < fr.length; i++) {
+      var r = fr[i];
+      if (x1 > r.left - 8 && x0 < r.right + 8 && y1 > r.top - 8 && y0 < r.bottom + 8) return true;
+    }
+    return false;
+  }
+
+  // sample the whole box, not just its centre: corners were letting a preview slip under an edge
+  function score(point, half, fr) {
+    if (onEmbed(point, half, fr)) return { ok: false, text: 99 };
+    var r = half * 0.9, text = 0;
+    for (var i = -1; i <= 1; i++) {
+      for (var j = -1; j <= 1; j++) {
+        var x = point.x + i * r, y = point.y + j * r;
+        if (x < 2 || x > window.innerWidth - 2 || y < 2 || y > window.innerHeight - 2) return { ok: false, text: 99 };
+        var el = document.elementFromPoint(x, y);
+        if (busy(el)) return { ok: false, text: 99 };
+        if (texty(el)) text++;
+      }
+    }
+    return { ok: true, text: text };
   }
 
   // when the bead is about to speak, its line needs room too
   function clearWithText(point, half) {
-    if (!clear(point, half)) return false;
+    if (!score(point, half, embeds()).ok) return false;
     var W = window.innerWidth;
     var leftSide = point.x < W * 0.5;
     var tw = Math.min(W * 0.44, 210), th = 54, gap = 12;
@@ -408,26 +447,28 @@
 
   function retarget(withText) {
     var list = spots();
+    var fr = embeds();
     var start = Math.round(progress() * (list.length - 1));
-    var half = (rect.w || 74) / 2 - 4;
-    if (withText) {
-      // stay put if the line fits where we are, else the closest spot that fits
-      var here = { x: target.x, y: target.y };
-      if (clearWithText(here, half)) return;
-      var best = null, bestD = 1e9;
-      for (var j = 0; j < list.length; j++) {
-        if (!clearWithText(list[j], half)) continue;
-        var d = Math.abs(list[j].x - here.x) + Math.abs(list[j].y - here.y);
-        if (d < bestD) { bestD = d; best = list[j]; }
-      }
-      if (best) target = best;
-      return;
+    var half = (rect.w || 74) / 2 + 6;
+    var here = { x: target.x, y: target.y };
+
+    // order: where we are now first (so it only moves when it has to), then scroll order
+    var order = [];
+    if (withText || placed) order.push(here);
+    for (var k = 0; k < list.length; k++) order.push(list[(start + k) % list.length]);
+
+    var clean = null, least = null, leastText = 999;
+    for (var i = 0; i < order.length; i++) {
+      var c = order[i];
+      var sc = score(c, half, fr);
+      if (!sc.ok) continue;
+      if (withText && !clearWithText(c, half)) continue;
+      if (sc.text === 0) { clean = c; break; }
+      if (sc.text < leastText) { leastText = sc.text; least = c; }
     }
-    for (var k = 0; k < list.length; k++) {
-      var c = list[(start + k) % list.length];
-      if (clear(c, half)) { target = c; return; }
-    }
-    target = list[start];
+    if (clean) { target = clean; window.__bead = { x: Math.round(clean.x), y: Math.round(clean.y), text: 0 }; return; }
+    if (least) { target = least; window.__bead = { x: Math.round(least.x), y: Math.round(least.y), text: leastText }; return; }
+    // nothing clear anywhere (a full screen of content): stay put rather than jump into it
   }
 
   function place() {
@@ -439,6 +480,32 @@
   window.addEventListener('scroll', function () { measure(); retarget(); }, { passive: true });
   window.addEventListener('resize', function () { measure(); retarget(); }, { passive: true });
   window.addEventListener('orientationchange', function () { setTimeout(function () { measure(); retarget(); }, 250); }, { passive: true });
+
+  var moT = 0;
+  function revisit() { clearTimeout(moT); moT = setTimeout(function () { measure(); retarget(speaking); }, 240); }
+  try {
+    var mo = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var t = muts[i].target;
+        if (t && t.nodeType === 1 && t.closest && t.closest('#bead')) continue;
+        revisit();
+        return;
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'src', 'srcdoc'] });
+  } catch (e) {}
+  window.addEventListener('load', revisit);
+  function watchFrames() {
+    var fr = document.querySelectorAll('iframe');
+    for (var i = 0; i < fr.length; i++) {
+      if (fr[i].__beadWatched) continue;
+      fr[i].__beadWatched = true;
+      fr[i].addEventListener('load', revisit);
+    }
+  }
+  watchFrames();
+  setInterval(watchFrames, 2000);
+  document.addEventListener('click', function () { setTimeout(revisit, 260); }, true);
 
   function setMuteTag() {
     muteTag.style.opacity = muted ? '1' : '0';
@@ -514,7 +581,7 @@
   }, { passive: true });
 
   // ---------------------------------------------------------------- loop
-  var t0 = performance.now(), last = t0, running = true, slowUntil = 0;
+  var t0 = performance.now(), last = t0, running = true, slowUntil = 0, checkAt = 0;
   document.addEventListener('visibilitychange', function () {
     running = !document.hidden;
     if (running) { last = performance.now(); requestAnimationFrame(frame); }
@@ -528,14 +595,23 @@
     if (pulse.amp > 0.001) { pulse.t += Math.min(dt, 64) / 1000; if (pulse.t > 2.6) pulse.amp = 0; }
 
     if (!placed) place();
-    pos.x += (target.x - pos.x) * 0.055;
-    pos.y += (target.y - pos.y) * 0.055;
+    var gap = Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y);
+    var k = gap > 140 ? 0.16 : 0.055;
+    pos.x += (target.x - pos.x) * k;
+    pos.y += (target.y - pos.y) * k;
     var bobY = reduce ? 0 : Math.sin((now - t0) / 2600) * 3.2;
     wrap.style.transform = 'translate3d(' + (pos.x - (rect.w || 74) / 2) + 'px,' + (pos.y - (rect.h || 74) / 2 + bobY) + 'px,0)';
     var leftSide = pos.x < window.innerWidth * 0.5;
     say.style.textAlign = leftSide ? 'left' : 'right';
     say.style.right = leftSide ? 'auto' : 'calc(100% + 12px)';
     say.style.left = leftSide ? 'calc(100% + 12px)' : 'auto';
+
+    // if something new has landed under the bead (a generated preview, a wall of text), move
+    if (now > checkAt) {
+      checkAt = now + 600;
+      var h2 = (rect.w || 74) / 2 + 6;
+      if (!score({ x: target.x, y: target.y }, h2, embeds()).ok) revisit();
+    }
 
     gl.uniform1f(U.uTime, (now - t0) / 1000);
     gl.uniform2f(U.uPointer, p.x, p.y);
