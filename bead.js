@@ -440,6 +440,10 @@
       var tw = Math.min(W * 0.44, 210), th = 54, gap = 12;
       var x0 = leftSide ? point.x + half + gap : point.x - half - gap - tw;
       var y0 = point.y - th / 2;
+      for (var f2 = 0; f2 < fr.length; f2++) {
+        var rr = fr[f2];
+        if (x0 + tw > rr.left - 6 && x0 < rr.right + 6 && y0 + th > rr.top - 6 && y0 < rr.bottom + 6) c += 3000;
+      }
       var pts = [[x0, y0], [x0 + tw, y0], [x0, y0 + th], [x0 + tw, y0 + th], [x0 + tw / 2, y0 + th / 2]];
       for (var k = 0; k < pts.length; k++) {
         if (pts[k][0] < 4 || pts[k][0] > W - 4) { c += 4000; continue; }
@@ -631,7 +635,7 @@
 
     if (!placed) place();
     var gap = Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y);
-    var k = gap > 140 ? 0.16 : 0.055;
+    var k = gap > 40 ? 0.34 : 0.055;
     pos.x += (target.x - pos.x) * k;
     pos.y += (target.y - pos.y) * k;
     var bobY = reduce ? 0 : Math.sin((now - t0) / 2600) * 3.2;
