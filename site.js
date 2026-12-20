@@ -33,7 +33,7 @@
 
   /* ---------- header contrast ---------- */
   var hdr = document.getElementById('hdr');
-  var darkOn = ['studio', 'work', 'contact'];
+  var darkOn = ['studio', 'work', 'build', 'contact'];
   var marks = [];
   function buildMarks() {
     marks = [];

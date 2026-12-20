@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./site.css">
 <link rel="stylesheet" href="./film.css">
 <link rel="stylesheet" href="./tech.css">
+<link rel="stylesheet" href="./generator.css">
 </head>
 <body>
 <canvas class="tech" id="tech" aria-hidden="true"></canvas>
@@ -28,6 +29,7 @@
   <nav class="nav" aria-label="Sections">
     <a href="#studio" data-en="STUDIO" data-ar="الاستوديو">STUDIO</a>
     <a href="./work.html" data-en="WORK" data-ar="الشغل">WORK</a>
+    <a href="#build" data-en="BUILDER" data-ar="مولّد">BUILDER</a>
     <a href="#contact" data-en="CONTACT" data-ar="تواصل">CONTACT</a>
   </nav>
   <button class="lang" id="lang" type="button" aria-label="Switch language">
@@ -151,6 +153,70 @@
     </div>
   </section>
 
+  <section class="sect" id="build">
+    <div class="sect__in bld">
+      <p class="label mono" data-en="SITE BUILDER / LIVE" data-ar="مولّد المواقع / لايف">SITE BUILDER / LIVE</p>
+      <div class="bld__top">
+        <h2 class="bld__title">
+          <span data-en="TYPE A NAME." data-ar="اكتب اسم.">TYPE A NAME.</span>
+          <span class="l2" data-en="GET A SITE." data-ar="وطلّع موقع.">GET A SITE.</span>
+        </h2>
+        <p class="bld__lead" data-en="Pick what your business is and a real one-page site appears here, written for that kind of business rather than a blank template. Look at it, download the file, keep it. No account, no email, nothing to sign up for." data-ar="اختار نوع بيزنسك، وموقع صفحة واحدة بيظهر هنا، مكتوب للنوع ده تحديدًا مش قالب فاضي. اتفرج عليه، نزّل الملف، وخلّيه معاك. من غير حساب ولا إيميل.">Pick what your business is and a real one-page site appears here, written for that kind of business rather than a blank template. Look at it, download the file, keep it. No account, no email, nothing to sign up for.</p>
+      </div>
+
+      <div class="bld__panel">
+        <div class="bld__field">
+          <label class="bld__lab mono" for="bldName" data-en="01 / BUSINESS NAME" data-ar="٠١ / اسم البيزنس">01 / BUSINESS NAME</label>
+          <input class="bld__input" id="bldName" name="bldName" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your business name">
+        </div>
+        <div class="bld__field">
+          <span class="bld__lab mono" id="bldTypeLab" data-en="02 / WHAT IT IS" data-ar="٠٢ / نوع البيزنس">02 / WHAT IT IS</span>
+          <div class="bld__types" id="bldTypes" role="radiogroup" aria-labelledby="bldTypeLab"></div>
+        </div>
+        <div class="bld__row">
+          <div class="bld__mini">
+            <label class="bld__lab mono" for="bldCity" data-en="03 / CITY" data-ar="٠٣ / المدينة">03 / CITY</label>
+            <input class="bld__input bld__input--sm" id="bldCity" name="bldCity" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="City (optional)">
+          </div>
+          <div class="bld__mini">
+            <span class="bld__lab mono" id="bldLangLab" data-en="SITE LANGUAGE" data-ar="لغة الموقع">SITE LANGUAGE</span>
+            <div class="bld__seg" id="bldLang" role="group" aria-labelledby="bldLangLab">
+              <button type="button" data-v="en">EN</button><button type="button" data-v="ar">ع</button>
+            </div>
+          </div>
+          <button class="bld__go" id="bldGo" type="button"><span data-en="BUILD THE SITE" data-ar="ابنِ الموقع">BUILD THE SITE</span><b aria-hidden="true">&#8599;</b></button>
+        </div>
+        <p class="bld__hint mono" id="bldHint" aria-live="polite"></p>
+      </div>
+
+      <div class="bld__out" id="bldOut" hidden>
+        <div class="bld__stage">
+          <div class="bld__bar">
+            <p class="bld__meta mono" id="bldMeta"></p>
+            <div class="bld__tools">
+              <button type="button" data-dev="phone" aria-pressed="true" data-en="PHONE" data-ar="موبايل">PHONE</button>
+              <button type="button" data-dev="desk" aria-pressed="false" data-en="DESKTOP" data-ar="كمبيوتر">DESKTOP</button>
+              <button type="button" id="bldAgain" data-en="ANOTHER LAYOUT" data-ar="شكل تاني">ANOTHER LAYOUT</button>
+              <button type="button" id="bldOpen" data-en="OPEN &#8599;" data-ar="افتح &#8599;">OPEN &#8599;</button>
+              <button type="button" id="bldDl" class="is-hot" data-en="DOWNLOAD HTML" data-ar="نزّل HTML">DOWNLOAD HTML</button>
+            </div>
+          </div>
+          <div class="bld__frame" id="bldFrame" data-dev="phone">
+            <div class="bld__scaler" id="bldScaler">
+              <iframe id="bldIf" title="Generated site preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+            </div>
+          </div>
+          <p class="bld__micro mono" data-en="SCROLL INSIDE THE FRAME, OR OPEN IT FULL SIZE" data-ar="اسكرول جوه الإطار، أو افتحه بحجمه الكامل">SCROLL INSIDE THE FRAME, OR OPEN IT FULL SIZE</p>
+        </div>
+        <aside class="bld__side">
+          <p class="bld__sideh mono" data-en="IN THE PAGE" data-ar="اللي في الصفحة">IN THE PAGE</p>
+          <ul class="bld__list" id="bldList"></ul>
+          <p class="bld__note mono" data-en="Hand-written, not generated by a model. Six business types, two layouts each, copy written for that type. The file runs with no internet and no server." data-ar="مكتوب بالإيد، مش مولّد بموديل. ست أنواع، اتنين شكل لكل نوع، وكلام مكتوب للنوع. الملف بيشتغل من غير نت ومن غير سيرفر.">Hand-written, not generated by a model. Six business types, two layouts each, copy written for that type. The file runs with no internet and no server.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <section class="scene" id="contact" data-scene="five" style="--len:300">
     <div class="stage">
       <div class="stage__bg" aria-hidden="true"></div>
@@ -184,6 +250,10 @@
 <script src="./film.js" defer></script>
 <script src="./tech.js" defer></script>
 <script src="./site.js" defer></script>
+<script src="./gen-data.js" defer></script>
+<script src="./gen-data-2.js" defer></script>
+<script src="./generator.js" defer></script>
+<script src="./generator-ui.js" defer></script>
 <script src="./bead.js" defer></script>
 </body>
 </html>
