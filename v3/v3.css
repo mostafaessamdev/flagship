@@ -109,7 +109,7 @@ html[lang="ar"] .wordmark{letter-spacing:0;font-size:clamp(48px,14vw,210px)}
 .hero h1 em{font-style:normal;color:var(--cyan)}
 html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.16;max-width:20ch}
 .hero__aside{display:grid;gap:14px;justify-items:start}
-.hero__sub{margin:0;color:rgba(226,234,246,.86);text-shadow:0 1px 18px rgba(4,8,16,.9);font-size:clamp(14.5px,1.15vw,17px);max-width:34ch}
+.hero__sub{margin:0;text-wrap:pretty;color:rgba(226,234,246,.86);text-shadow:0 1px 18px rgba(4,8,16,.9);font-size:clamp(14.5px,1.15vw,17px);max-width:34ch}
 .hero__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
 .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 22px;font-weight:650;font-size:14px;transition:transform .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease)}
 .btn--hot{background:var(--cyan);color:#04222a}
@@ -127,6 +127,7 @@ html[lang="ar"] .hero__meta{justify-items:start;text-align:start}
 /* ---------------- section shell ---------------- */
 .sect{position:relative;padding-block:var(--sec)}
 .sect--tight{padding-block:clamp(56px,7vw,96px)}
+.sect--studio{padding-block:clamp(64px,8vw,110px) clamp(40px,5vw,72px)}
 .sect__head{display:grid;gap:clamp(14px,2vw,22px);max-width:26ch}
 .eyebrow{display:flex;align-items:center;gap:10px;margin:0}
 .eyebrow i{display:block;width:26px;height:1px;background:var(--cyan);opacity:.7}
