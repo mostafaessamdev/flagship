@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mostafaessamdev.github.io/flagship/v2/sitemap.xml

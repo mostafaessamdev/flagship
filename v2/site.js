@@ -49,6 +49,22 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ---------- hero fade: nothing sits half-cut under the header ---------- */
+  var heroIn = document.querySelector('.hero__in');
+  var heroScroll = document.querySelector('.hero__scroll');
+  var heroHero = document.querySelector('.hero');
+  if (heroIn && heroHero && !reduce) {
+    var fade = function () {
+      var y = window.scrollY || window.pageYOffset;
+      var k = Math.max(0, Math.min(1, 1 - y / 340));
+      heroIn.style.opacity = k;
+      if (heroScroll) heroScroll.style.opacity = k;
+      heroHero.style.setProperty('--heroFade', k);
+    };
+    window.addEventListener('scroll', fade, { passive: true });
+    fade();
+  }
+
   /* ---------- mobile menu ---------- */
   var btn = document.getElementById('menuBtn');
   var nav = document.getElementById('nav');
