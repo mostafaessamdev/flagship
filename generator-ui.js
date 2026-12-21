@@ -22,7 +22,8 @@
     ifr: document.getElementById('bldIf'),
     list: document.getElementById('bldList'),
     again: document.getElementById('bldAgain'),
-    dl: document.getElementById('bldDl'),
+    wa: document.getElementById('bldWa'),
+    like: document.getElementById('bldLike'),
     open: document.getElementById('bldOpen'),
     dev: [].slice.call(sec.querySelectorAll('[data-dev]'))
   };
@@ -209,11 +210,15 @@
       kb: Math.max(1, Math.round(html.length / 1024))
     });
     el.again.disabled = false;
+    paintWa();
   }
 
   el.go.addEventListener('click', build);
   el.name.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); build(); }
+  });
+  el.name.addEventListener('input', function () {
+    if (!el.out.hidden) paintWa();
   });
   el.city.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); build(); }
@@ -230,22 +235,37 @@
     var blob = new Blob([state.last], { type: 'text/html;charset=utf-8' });
     return URL.createObjectURL(blob);
   }
-  el.dl.addEventListener('click', function () {
-    if (!state.last) return;
-    var url = makeUrl();
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = B.slug((el.name.value || 'site')) + '-site.html';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-  });
+  /* ---------- whatsapp: carry what the visitor built ---------- */
+  var WA = 'https://wa.me/48729756471';
+  function waText(kind) {
+    var page = root.lang === 'ar' ? 'ar' : 'en';
+    var type = typeById(state.type) || D.types[0];
+    var typeLabel = (type.label && (type.label[page] || type.label.en)) || '';
+    var name = (el.name.value || '').trim().replace(/\s+/g, ' ');
+    var genAr = state.lang === 'ar';
+    if (page === 'ar') {
+      if (kind === 'like') {
+        return 'باني مودلينتا: عايز موقع زي ' + (name ? '«' + name + '»' : 'ده') + ' (' + typeLabel + ').';
+      }
+      return 'باني مودلينتا: عملت موقع ' + typeLabel + (name ? ' باسم «' + name + '»' : '') +
+        ' ' + (genAr ? 'بالعربي' : 'بالإنجليزي') + '.';
+    }
+    if (kind === 'like') {
+      return 'Modlenta builder: I want a site like ' + (name ? '"' + name + '"' : 'this one') + ' (' + typeLabel + ').';
+    }
+    return 'Modlenta builder: I built a ' + typeLabel + ' site' + (name ? ' called "' + name + '"' : '') +
+      ' in ' + (genAr ? 'Arabic' : 'English') + '.';
+  }
+  function paintWa() {
+    if (!el.wa || !el.like) return;
+    el.wa.href = WA + '?text=' + encodeURIComponent(waText('build'));
+    el.like.href = WA + '?text=' + encodeURIComponent(waText('like'));
+  }
   el.open.addEventListener('click', function () {
     if (!state.last) return;
     var url = makeUrl();
     var w = window.open(url, '_blank', 'noopener');
-    if (!w) { el.hint.textContent = state.lang === 'ar' ? 'المتصفح منع الفتح — نزّل الملف.' : 'The browser blocked the tab — download the file instead.'; }
+    if (!w) { el.hint.textContent = state.lang === 'ar' ? 'المتصفح منع الفتح — جرّب تاني.' : 'The browser blocked the tab — try again.'; }
     setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
   });
 

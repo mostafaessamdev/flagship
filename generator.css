@@ -113,16 +113,19 @@ html[lang="ar"] .bld__type .t{font-family:var(--ar);font-weight:700;letter-spaci
 }
 .bld__meta{font-size:8px;letter-spacing:.16em;color:rgba(237,234,228,.5);margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bld__tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.bld__tools button{
+.bld__tools a{text-decoration:none}
+.bld__tools a.is-soft{font-size:7px;letter-spacing:.1em;opacity:.66;padding:6px 9px;border-color:rgba(237,234,228,.14)}
+.bld__tools a.is-soft:hover{opacity:1}
+.bld__tools button,.bld__tools a{
   appearance:none;cursor:pointer;background:transparent;color:rgba(237,234,228,.62);
   border:1px solid rgba(237,234,228,.18);border-radius:999px;
   font-family:var(--mono);font-size:8px;letter-spacing:.13em;text-transform:uppercase;
   padding:7px 11px;line-height:1;transition:color .25s,border-color .25s,background .25s;
 }
-.bld__tools button:hover{color:#fff;border-color:rgba(237,234,228,.45)}
+.bld__tools button:hover,.bld__tools a:hover{color:#fff;border-color:rgba(237,234,228,.45)}
 .bld__tools button[aria-pressed="true"]{background:rgba(237,234,228,.9);border-color:transparent;color:#0B0B0C}
-.bld__tools button.is-hot{background:var(--cyan);border-color:transparent;color:#08191C}
-.bld__tools button.is-hot:hover{background:#fff}
+.bld__tools button.is-hot,.bld__tools a.is-hot{background:var(--cyan);border-color:transparent;color:#08191C}
+.bld__tools button.is-hot:hover,.bld__tools a.is-hot:hover{background:#fff}
 .bld__frame{
   position:relative;display:grid;place-items:start center;overflow:hidden;
   background:radial-gradient(60% 40% at 50% 0%,rgba(46,107,255,.10),rgba(46,107,255,0) 70%),#05060A;
@@ -154,7 +157,7 @@ html[lang="ar"] .bld__type .t{font-family:var(--ar);font-weight:700;letter-spaci
 
 @media (max-width:620px){
   .bld__go{width:100%;justify-content:space-between}
-  .bld__tools button{font-size:7.5px;padding:6px 9px}
+  .bld__tools button,.bld__tools a{font-size:7.5px;padding:6px 9px}
 }
 
 /* ---------- site header and hud while this section is under them ---------- */
