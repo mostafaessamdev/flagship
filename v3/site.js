@@ -38,12 +38,17 @@
   function fitWordmark() {
     if (!wm) return;
     var host = wm.parentNode;
-    var avail = host.clientWidth - (parseFloat(getComputedStyle(host).paddingInlineStart) || 0) * 2;
-    if (avail < 120) avail = host.clientWidth;
-    wm.style.fontSize = '100px';
-    var w = wm.scrollWidth;
+    var pad = parseFloat(getComputedStyle(host).paddingInlineStart) || 0;
+    var avail = host.clientWidth - pad * 2;
+    if (avail < 160) return;
+    var probe = document.createElement('span');
+    probe.textContent = wm.textContent;
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0;font:inherit;font-weight:800;letter-spacing:-.05em;font-size:200px';
+    host.appendChild(probe);
+    var w = probe.getBoundingClientRect().width;
+    host.removeChild(probe);
     if (!w) return;
-    var size = Math.min(100 * (avail / w), window.innerHeight * 0.34);
+    var size = 200 * (avail / w);
     wm.style.fontSize = size.toFixed(2) + 'px';
   }
   fitWordmark();
