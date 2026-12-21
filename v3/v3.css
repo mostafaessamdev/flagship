@@ -108,7 +108,9 @@ html[lang="ar"] .wordmark{letter-spacing:0;font-size:clamp(48px,14vw,210px)}
 }
 .hero h1 em{font-style:normal;color:var(--cyan)}
 html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.16;max-width:20ch}
-.hero__aside{display:grid;gap:14px;justify-items:start}
+.hero__aside{position:relative;z-index:0;display:grid;gap:14px;justify-items:start}
+.hero__aside::before{content:"";position:absolute;inset:-18px -22px -20px -22px;z-index:-1;border-radius:22px;
+  background:radial-gradient(120% 130% at 50% 50%,rgba(4,9,17,.86) 0%,rgba(4,9,17,.55) 58%,rgba(4,9,17,0) 100%)}
 .hero__sub{margin:0;text-wrap:pretty;color:rgba(233,240,250,.94);text-shadow:0 1px 3px rgba(4,8,16,.85),0 6px 26px rgba(4,8,16,.75);font-size:clamp(14.5px,1.15vw,17px);max-width:34ch}
 .hero__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
 .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 22px;font-weight:650;font-size:14px;transition:transform .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease)}
@@ -119,7 +121,7 @@ html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.16;max-width:20ch}
 .hero__meta{position:absolute;inset-block-start:clamp(16px,2.4vw,30px);inset-inline-end:clamp(16px,2.4vw,34px);z-index:3;
   display:grid;gap:4px;justify-items:end;text-align:end}
 html[lang="ar"] .hero__meta{justify-items:start;text-align:start}
-.hero__cue{position:absolute;inset-block-end:clamp(14px,2vw,24px);inset-inline-start:50%;transform:translateX(-50%);z-index:3;
+.hero__cue{display:none;position:absolute;inset-block-end:clamp(14px,2vw,24px);inset-inline-start:50%;transform:translateX(-50%);z-index:3;
   display:grid;justify-items:center;gap:6px}
 .hero__cue i{display:block;width:1px;height:26px;background:linear-gradient(var(--cyan),transparent);animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(-6px)}40%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
