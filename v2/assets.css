@@ -114,7 +114,7 @@ html[lang="ar"] .hero h1{letter-spacing:-.01em;line-height:1.12;font-weight:800}
 @keyframes drop{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
 
 /* ---------- section shell ---------- */
-.sect{position:relative;padding-block:clamp(72px,10vw,150px)}
+.sect{position:relative;padding-block:clamp(64px,7.4vw,112px)}
 .sect__head{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:clamp(36px,5vw,64px)}
 .eyebrow{display:flex;align-items:center;gap:12px;color:var(--cyan)}
 .eyebrow i{width:26px;height:1px;background:currentColor;opacity:.6}
@@ -128,7 +128,7 @@ h2 em{font-style:normal;color:var(--cyan)}
 .statement p{margin:0;font-size:clamp(20px,2.9vw,34px);line-height:1.28;letter-spacing:-.025em;font-weight:500;max-width:24ch}
 html[lang="ar"] .statement p{line-height:1.5;letter-spacing:0;max-width:26ch}
 .statement p em{font-style:normal;color:var(--cyan)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}
 .fact{background:var(--midnight);padding:22px 20px;display:grid;gap:6px}
 .fact b{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim-2);font-weight:400}
 html[lang="ar"] .fact b{font-family:var(--ar);font-size:11.5px;letter-spacing:0}
