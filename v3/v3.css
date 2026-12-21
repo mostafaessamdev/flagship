@@ -223,7 +223,7 @@ html[lang="ar"] .foot__col b{font-family:var(--ar);letter-spacing:0;font-size:11
 .js .reveal[data-in="true"]{opacity:1;transform:none}
 
 @media (max-width:1024px){
-  .nav::before{content:"";position:absolute;top:-12px;inset-inline:-12px;height:88px;z-index:-1;pointer-events:none;
+  .nav::before{content:"";position:absolute;top:-16px;inset-inline:-12px;height:92px;z-index:-1;pointer-events:none;
     background:linear-gradient(180deg,#080D19 0%,#080D19 58%,rgba(8,13,25,0) 100%)}
   .nav__links{display:none}
   .nav__links[data-open="true"]{
