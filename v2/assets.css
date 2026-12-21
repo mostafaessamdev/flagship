@@ -92,7 +92,7 @@ html[lang="ar"] .btn{font-family:var(--ar);font-size:13px;letter-spacing:0;text-
 .btn--ghost:hover{border-color:var(--silver);background:rgba(185,199,217,.06)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-block:112px 52px;overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-block:112px 84px;overflow:hidden}
 .hero__bg{position:absolute;inset:0;z-index:0}
 .hero__bg canvas{width:100%;height:100%}
 .hero__bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 120%,rgba(8,13,25,0) 40%,var(--midnight) 100%);pointer-events:none}
@@ -349,4 +349,12 @@ html[lang="ar"] .field label{font-family:var(--ar);letter-spacing:0;font-size:12
   .beliefs{grid-template-columns:minmax(0,1fr)}
   .split{grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
   .contact{grid-template-columns:minmax(0,1fr)}
+}
+
+/* keep the scroll cue from colliding with the meta row on short screens */
+@media (max-height:860px){.hero__scroll{display:none}}
+.page-hero + .sect{padding-top:clamp(26px,3.6vw,52px)}
+@media (max-width:900px){
+  .hero{padding-block:104px 64px}
+  .hero__meta{gap:14px;font-size:9.5px}
 }
