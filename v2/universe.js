@@ -37,6 +37,7 @@
     'uniform vec2  uPtr;',
     'uniform float uIntro;',
     'uniform int   uSteps;',
+    'uniform vec2  uOff;',
     'out vec4 fragColor;',
 
     'mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }',
@@ -67,13 +68,13 @@
 
     'vec3 env(vec3 rd){',
     '  float y = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);',
-    '  vec3 col = mix(vec3(0.014, 0.021, 0.038), vec3(0.055, 0.080, 0.130), y);',
+    '  vec3 col = mix(vec3(0.010, 0.015, 0.028), vec3(0.030, 0.045, 0.078), y);',
     '  float key = smoothstep(0.55, 0.98, dot(rd, normalize(vec3(-0.55, 0.62, 0.45))));',
-    '  col += vec3(0.26, 0.85, 0.96) * key * 1.85;',
+    '  col += vec3(0.26, 0.85, 0.96) * key * 1.25;',
     '  float strip = smoothstep(0.88, 0.995, dot(rd, normalize(vec3(0.78, 0.14, 0.32))));',
-    '  col += vec3(1.0, 0.99, 0.97) * strip * 1.55;',
+    '  col += vec3(1.0, 0.99, 0.97) * strip * 1.10;',
     '  float top = smoothstep(0.90, 0.999, dot(rd, normalize(vec3(0.10, 0.92, -0.38))));',
-    '  col += vec3(0.72, 0.80, 0.92) * top * 1.10;',
+    '  col += vec3(0.72, 0.80, 0.92) * top * 0.80;',
     '  col += vec3(0.06, 0.10, 0.16) * smoothstep(0.15, -0.9, rd.y);',
     '  return col;',
     '}',
@@ -94,9 +95,9 @@
     '}',
 
     'void main(){',
-    '  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;',
+    '  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y - uOff;',
     '  float inr = clamp(uIntro, 0.0, 1.0);',
-    '  vec3 ro = vec3(0.0, 0.0, 4.4 - 1.15 * inr);',
+    '  vec3 ro = vec3(0.0, 0.0, 7.2 - 1.7 * inr);',
     '  vec3 rd = normalize(vec3(uv, -1.7));',
     '  float ax = uPtr.x * 0.26;',
     '  float ay = uPtr.y * 0.16;',
@@ -120,13 +121,13 @@
     '    col *= smoothstep(0.0, 0.55, inr);',
     '  } else {',
     '    float v = length(uv);',
-    '    col = mix(vec3(0.030, 0.047, 0.086), vec3(0.006, 0.010, 0.020), smoothstep(0.0, 1.15, v));',
-    '    col += vec3(0.26, 0.85, 0.96) * glow * 0.60 * smoothstep(0.0, 0.35, inr);',
+    '    col = mix(vec3(0.014, 0.022, 0.042), vec3(0.003, 0.005, 0.011), smoothstep(0.0, 1.05, v));',
+    '    col += vec3(0.26, 0.85, 0.96) * glow * 0.34 * smoothstep(0.0, 0.35, inr);',
     '    vec2 g = floor(uv * 300.0);',
     '    float h = fract(sin(dot(g, vec2(12.9898, 78.233))) * 43758.5453);',
     '    col += vec3(0.72, 0.82, 1.0) * step(0.9987, h) * 0.6;',
     '  }',
-    '  col *= 1.0 - 0.38 * smoothstep(0.35, 1.30, length(uv));',
+    '  col *= 1.0 - 0.45 * smoothstep(0.30, 1.15, length(uv + uOff));',
     '  col = col / (1.0 + col);',
     '  col = pow(col, vec3(0.4545));',
     '  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);',
@@ -160,13 +161,28 @@
     time: gl.getUniformLocation(prog, 'uTime'),
     ptr: gl.getUniformLocation(prog, 'uPtr'),
     intro: gl.getUniformLocation(prog, 'uIntro'),
-    steps: gl.getUniformLocation(prog, 'uSteps')
+    steps: gl.getUniformLocation(prog, 'uSteps'),
+    off: gl.getUniformLocation(prog, 'uOff')
   };
 
   var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75);
   var scale = mobile ? 0.85 : 1.0;
   var steps = mobile ? 78 : 118;
   gl.uniform1i(U.steps, steps);
+
+  var off = { x: 0, y: -0.04 };
+  function place() {
+    var sp = document.querySelector('.hero__space');
+    var hr = cv.getBoundingClientRect();
+    if (sp && sp.offsetParent !== null && hr.height > 0) {
+      var r = sp.getBoundingClientRect();
+      off.x = ((r.left + r.width / 2) - (hr.left + hr.width / 2)) / hr.height;
+      off.y = -(((r.top + r.height / 2) - (hr.top + hr.height / 2)) / hr.height);
+    } else {
+      off.x = 0; off.y = -0.02;
+    }
+    gl.uniform2f(U.off, off.x, off.y);
+  }
 
   function size() {
     var w = Math.max(1, Math.round(cv.clientWidth * dpr * scale));
@@ -176,6 +192,7 @@
       gl.viewport(0, 0, w, h);
       gl.uniform2f(U.res, w, h);
     }
+    place();
   }
 
   var ptr = { x: 0, y: 0, tx: 0, ty: 0 };
