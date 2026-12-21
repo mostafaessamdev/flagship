@@ -23,6 +23,8 @@
     document.title = lang === 'ar' ? 'مودلينتا — شركة تكنولوجيا إبداعية' : 'MODLENTA — Creative technology company';
     try { localStorage.setItem(KEY, lang); } catch (e) {}
     fitSoon();
+    setTimeout(fitWordmark, 160);
+    setTimeout(fitWordmark, 520);
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
   }
   var saved = 'en';

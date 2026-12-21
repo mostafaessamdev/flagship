@@ -109,7 +109,7 @@ html[lang="ar"] .wordmark{letter-spacing:0;font-size:clamp(48px,14vw,210px)}
 .hero h1 em{font-style:normal;color:var(--cyan)}
 html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.16;max-width:20ch}
 .hero__aside{display:grid;gap:14px;justify-items:start}
-.hero__sub{margin:0;text-wrap:pretty;color:rgba(226,234,246,.86);text-shadow:0 1px 18px rgba(4,8,16,.9);font-size:clamp(14.5px,1.15vw,17px);max-width:34ch}
+.hero__sub{margin:0;text-wrap:pretty;color:rgba(233,240,250,.94);text-shadow:0 1px 3px rgba(4,8,16,.85),0 6px 26px rgba(4,8,16,.75);font-size:clamp(14.5px,1.15vw,17px);max-width:34ch}
 .hero__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
 .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 22px;font-weight:650;font-size:14px;transition:transform .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease)}
 .btn--hot{background:var(--cyan);color:#04222a}
