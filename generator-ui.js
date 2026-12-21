@@ -236,7 +236,7 @@
     return URL.createObjectURL(blob);
   }
   /* ---------- whatsapp: carry what the visitor built ---------- */
-  var WA = 'https://wa.me/uzmostafa';
+  var WA = 'https://wa.me/48729756471';
   function waText(kind) {
     var page = root.lang === 'ar' ? 'ar' : 'en';
     var type = typeById(state.type) || D.types[0];
