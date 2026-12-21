@@ -22,7 +22,7 @@
     if (ar) ar.setAttribute('aria-pressed', lang === 'ar' ? 'true' : 'false');
     document.title = lang === 'ar' ? 'مودلينتا — شركة تكنولوجيا إبداعية' : 'MODLENTA — Creative technology company';
     try { localStorage.setItem(KEY, lang); } catch (e) {}
-    fitWordmark();
+    fitSoon();
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
   }
   var saved = 'en';
@@ -38,24 +38,26 @@
   function fitWordmark() {
     if (!wm) return;
     var host = wm.parentNode;
-    var pad = parseFloat(getComputedStyle(host).paddingInlineStart) || 0;
+    var cs = getComputedStyle(wm);
+    var pad = parseFloat(cs.paddingInlineStart) || 0;
     var avail = host.clientWidth - pad * 2;
     if (avail < 160) return;
-    var probe = document.createElement('span');
-    probe.textContent = wm.textContent;
-    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0;font:inherit;font-weight:800;letter-spacing:-.05em;font-size:200px';
-    host.appendChild(probe);
-    var w = probe.getBoundingClientRect().width;
-    host.removeChild(probe);
-    if (!w) return;
-    var size = 200 * (avail / w);
+    wm.style.fontSize = '200px';
+    var range = document.createRange();
+    range.selectNodeContents(wm);
+    var w = range.getBoundingClientRect().width;
+    range.detach && range.detach();
+    if (!w) { wm.style.fontSize = ''; return; }
+    var size = Math.min(200 * (avail / w), avail * 0.62);
     wm.style.fontSize = size.toFixed(2) + 'px';
   }
-  fitWordmark();
+  function fitSoon() { requestAnimationFrame(function () { fitWordmark(); }); }
+  fitSoon();
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitSoon); }
   var rt;
   window.addEventListener('resize', function () {
     clearTimeout(rt);
-    rt = setTimeout(fitWordmark, 120);
+    rt = setTimeout(fitWordmark, 140);
   });
 
   /* ---------- nav ---------- */
